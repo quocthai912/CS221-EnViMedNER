@@ -1,0 +1,30 @@
+{
+    "ViPubMedDeBERTa-xsmall": {
+        "mini-test": {
+            "precision": 54.0,
+            "recall": 53.56,
+            "micro_f1": 53.78,
+            "macro_f1": null
+        },
+        "test": {
+            "precision": 52.35,
+            "recall": 52.74,
+            "micro_f1": 52.54,
+            "macro_f1": 48.67
+        }
+    },
+    "ViPubMedDeBERTa-base": {
+        "mini-test": {
+            "precision": 54.03,
+            "recall": 53.22,
+            "micro_f1": 53.62,
+            "macro_f1": null
+        },
+        "test": {
+            "precision": 52.86,
+            "recall": 52.54,
+            "micro_f1": 52.7,
+            "macro_f1": 49.01
+        }
+    }
+}

@@ -1,0 +1,5 @@
+Model,Split,Samples,Batch Size,Max Tokens,Time (s),Samples/s
+ViPubMedDeBERTa-base,mini-test,450,32,211,3.5669,126.16
+ViPubMedDeBERTa-base,test,8947,32,249,70.2701,127.32
+ViPubMedDeBERTa-xsmall,mini-test,450,32,211,1.4381,312.92
+ViPubMedDeBERTa-xsmall,test,8947,32,249,25.4175,352.0

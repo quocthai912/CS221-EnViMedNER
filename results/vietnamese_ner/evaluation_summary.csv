@@ -1,0 +1,5 @@
+Model,Split,Samples,Excluded,Precision,Recall,Micro-F1,Macro-F1
+ViPubMedDeBERTa-base,mini-test,450,0,53.2227,52.4038,52.8101,47.6663
+ViPubMedDeBERTa-base,test,8887,60,52.0162,51.6935,51.8543,48.5173
+ViPubMedDeBERTa-xsmall,mini-test,450,0,53.5766,52.9327,53.2527,47.781
+ViPubMedDeBERTa-xsmall,test,8887,60,51.5643,51.9003,51.7318,48.227

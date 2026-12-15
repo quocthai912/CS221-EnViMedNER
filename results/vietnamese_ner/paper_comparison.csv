@@ -1,0 +1,15 @@
+Model,Split,Metric,Paper,Ours,Difference
+ViPubMedDeBERTa-base,mini-test,precision,54.03,53.2227,-0.8073
+ViPubMedDeBERTa-base,mini-test,recall,53.22,52.4038,-0.8162
+ViPubMedDeBERTa-base,mini-test,micro_f1,53.62,52.8101,-0.8099
+ViPubMedDeBERTa-base,test,precision,52.86,52.0162,-0.8438
+ViPubMedDeBERTa-base,test,recall,52.54,51.6935,-0.8465
+ViPubMedDeBERTa-base,test,micro_f1,52.7,51.8543,-0.8457
+ViPubMedDeBERTa-base,test,macro_f1,49.01,48.5173,-0.4927
+ViPubMedDeBERTa-xsmall,mini-test,precision,54.0,53.5766,-0.4234
+ViPubMedDeBERTa-xsmall,mini-test,recall,53.56,52.9327,-0.6273
+ViPubMedDeBERTa-xsmall,mini-test,micro_f1,53.78,53.2527,-0.5273
+ViPubMedDeBERTa-xsmall,test,precision,52.35,51.5643,-0.7857
+ViPubMedDeBERTa-xsmall,test,recall,52.74,51.9003,-0.8397
+ViPubMedDeBERTa-xsmall,test,micro_f1,52.54,51.7318,-0.8082
+ViPubMedDeBERTa-xsmall,test,macro_f1,48.67,48.227,-0.443

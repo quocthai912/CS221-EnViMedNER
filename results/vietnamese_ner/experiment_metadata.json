@@ -1,0 +1,33 @@
+{
+    "dataset_id": "nhuvo/En-ViMedNER",
+    "dataset_revision": "b5201d36bed87b246d2be8f87be4fe6bc1e097da",
+    "seed": 42,
+    "device": "cuda:0",
+    "gpu": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "batch_size": 32,
+    "model_ids": {
+        "ViPubMedDeBERTa-base": "phuong-tk-nguyen/vipubmed-deberta-base-en-vimedner-ner-vi",
+        "ViPubMedDeBERTa-xsmall": "phuong-tk-nguyen/vipubmed-deberta-xsmall-en-vimedner-ner-vi"
+    },
+    "model_revisions": {
+        "ViPubMedDeBERTa-base": "87d254a6bfd1bdce654c5a21844b30592b35bcdb",
+        "ViPubMedDeBERTa-xsmall": "80ad688e95f04575d5e96e25201d323c7035496a"
+    },
+    "evaluation": {
+        "library": "seqeval",
+        "scheme": "IOB2",
+        "mode": "strict",
+        "matching": "exact entity span and label",
+        "subword_alignment": "first subword",
+        "nested_entities": "keep outermost",
+        "same_label_overlaps": "merge",
+        "different_label_overlaps": "exclude sentence",
+        "invalid_gold_offsets": "exclude annotation"
+    },
+    "paper_reference": [
+        "Table 2",
+        "Table 10"
+    ],
+    "completed_experiments": 4
+}
