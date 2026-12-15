@@ -1,0 +1,23 @@
+[
+    {
+        "split": "dev",
+        "file": "dev/abs0641/abs0641_sent03.json",
+        "errors": [
+            "V05: Entity text mismatch"
+        ]
+    },
+    {
+        "split": "test",
+        "file": "test/abs0024/abs0024_sent11.json",
+        "errors": [
+            "V04: Invalid character offsets"
+        ]
+    },
+    {
+        "split": "test",
+        "file": "test/abs0058/abs0058_sent14.json",
+        "errors": [
+            "V04: Invalid character offsets"
+        ]
+    }
+]
