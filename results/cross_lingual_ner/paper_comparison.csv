@@ -1,0 +1,21 @@
+﻿Family,Setting,Metric,Paper,Ours,Difference,Protocol Note
+NLLB,M1,BLEU,48.6300,49.4856,0.8556,Translation-score reference comparison; preprocessing equivalence is not verified.
+NLLB,M1,Judge Precision,44.3100,48.7529,4.4429,Different judge and malformed-output handling.
+NLLB,M1,Judge Recall,46.6300,49.8077,3.1777,Different judge and malformed-output handling.
+NLLB,M1,Judge-F1,45.4400,49.2747,3.8347,Different judge and malformed-output handling.
+NLLB,M1,Exact F1,15.7700,33.5315,17.7615,Paper: BIO/seqeval. Ours: per-sentence exact text-and-label multiset matching.
+NLLB,M2,BLEU,51.8300,52.1199,0.2899,Translation-score reference comparison; preprocessing equivalence is not verified.
+NLLB,M2,Judge Precision,43.7700,51.6787,7.9087,Different judge and malformed-output handling.
+NLLB,M2,Judge Recall,38.3300,41.4423,3.1123,Different judge and malformed-output handling.
+NLLB,M2,Judge-F1,40.8700,45.9979,5.1279,Different judge and malformed-output handling.
+NLLB,M2,Exact F1,13.6400,33.4045,19.7645,Paper: BIO/seqeval. Ours: per-sentence exact text-and-label multiset matching.
+umT5,M1,BLEU,29.8500,28.4946,-1.3554,Translation-score reference comparison; preprocessing equivalence is not verified.
+umT5,M1,Judge Precision,24.4100,21.3716,-3.0384,Different judge and malformed-output handling.
+umT5,M1,Judge Recall,29.9000,28.3173,-1.5827,Different judge and malformed-output handling.
+umT5,M1,Judge-F1,26.8800,24.3590,-2.5210,Different judge and malformed-output handling.
+umT5,M1,Exact F1,6.0100,14.3093,8.2993,Paper: BIO/seqeval. Ours: per-sentence exact text-and-label multiset matching.
+umT5,M2,BLEU,35.9800,33.0464,-2.9336,Translation-score reference comparison; preprocessing equivalence is not verified.
+umT5,M2,Judge Precision,32.8000,36.5744,3.7744,Different judge and malformed-output handling.
+umT5,M2,Judge Recall,19.7100,23.5096,3.7996,Different judge and malformed-output handling.
+umT5,M2,Judge-F1,24.6200,28.6216,4.0016,Different judge and malformed-output handling.
+umT5,M2,Exact F1,5.1700,16.0375,10.8675,Paper: BIO/seqeval. Ours: per-sentence exact text-and-label multiset matching.

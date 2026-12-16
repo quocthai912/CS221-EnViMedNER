@@ -1,0 +1,142 @@
+{
+  "dataset_id": "nhuvo/En-ViMedNER",
+  "dataset_revision": "b5201d36bed87b246d2be8f87be4fe6bc1e097da",
+  "split": "mini-test",
+  "samples_per_configuration": 450,
+  "completed_experiments": 4,
+  "seed": 42,
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "python_version": "3.13.16",
+  "package_versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "huggingface-hub": "1.33.0",
+    "sacrebleu": "2.6.0",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3",
+    "matplotlib": "3.10.0"
+  },
+  "model_ids": {
+    "NLLB": {
+      "direct": "nhuvo/nllb-600m-en-vimedner-direct-trans-ner-en2vi",
+      "translation": "nhuvo/nllb-600m-en-vimedner-mt-en2vi",
+      "ner_en": "nhuvo/nllb-600m-en-vimedner-ner-en",
+      "ner_vi": "nhuvo/nllb-600m-en-vimedner-ner-vi"
+    },
+    "umT5": {
+      "direct": "nhuvo/umt5-base-en-vimedner-direct-trans-ner-en2vi",
+      "translation": "nhuvo/umt5-base-en-vimedner-mt-en2vi",
+      "ner_en": "nhuvo/umt5-base-en-vimedner-ner-en",
+      "ner_vi": "nhuvo/umt5-base-en-vimedner-ner-vi"
+    }
+  },
+  "model_revisions": {
+    "NLLB": {
+      "direct": "023cce4bce76a84cbf90e93a01134aed405d1690",
+      "translation": "bfe856138f753192b4c0904e4e0f18720bf4cdb2",
+      "ner_en": "c725733daceed7587b3f998ecfd1f3a188ea16ac",
+      "ner_vi": "0fcb889932853b9b3396e3a6d34a73f9b2d22557"
+    },
+    "umT5": {
+      "direct": "16d7cde1e7a843489815650eee39334604a17e8d",
+      "translation": "2aa850f59b93e3307b7617cccf5c51f005550c3e",
+      "ner_en": "c440611032a691c1979589120800ab5a93b634aa",
+      "ner_vi": "6295b92470937e12bb00a9954a76c929bdf1c39f"
+    }
+  },
+  "input_specs": {
+    "M1": {
+      "component": "direct",
+      "prefix": "translate English to Vietnamese with inline named entity tags: "
+    },
+    "M2_translation": {
+      "component": "translation",
+      "prefix": ""
+    }
+  },
+  "generation": {
+    "max_source_tokens": 256,
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1
+  },
+  "reference_policy": "Same as Cell 14: deduplicate, keep outermost, merge same-label overlaps",
+  "prediction_policy": "Recover complete pairs; keep outermost; retain recoverable entities from malformed outputs",
+  "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "judge": {
+    "mode": "Chat assistant with user-authorized parallel assistants and centralized adjudication",
+    "status": "All 1800 records judged; flagged uncertainty retained",
+    "evaluation_date": "2026-12-16",
+    "timezone": "Asia/Bangkok",
+    "model_identifier": "Not independently recorded by this run",
+    "external_paid_api_calls": false,
+    "paper_judge_equivalence": false,
+    "human_expert_validation": false,
+    "inter_rater_agreement": "Not measured; independent audits were targeted, not a blinded full second rating"
+  },
+  "judging_protocol": {
+    "reference": "Judge against the supplied Vietnamese gold entities. English source is auxiliary context, not additional gold.",
+    "rules": [
+      "Each gold entity and predicted entity may be matched at most once.",
+      "Accept equivalent translations or paraphrases only when the full entity meaning is preserved.",
+      "A true positive requires both correct meaning and the exact same semantic label.",
+      "A matched pair with incorrect meaning or label contributes one false positive and one false negative.",
+      "An unmatched gold entity contributes one false negative.",
+      "An unmatched predicted entity contributes one false positive.",
+      "Do not change predicted labels or invent missing entities.",
+      "Score recovered entities even when the output has structural errors.",
+      "Flag uncertain cases for review."
+    ],
+    "aggregation": "Sum TP, FP and FN across all 450 records per configuration, then calculate precision, recall and micro-F1.",
+    "expected_result_fields": [
+      "record_id",
+      "family",
+      "setting",
+      "sample_id",
+      "matches",
+      "unmatched_gold_ids",
+      "unmatched_pred_ids",
+      "tp",
+      "fp",
+      "fn",
+      "needs_review"
+    ],
+    "expected_match_fields": [
+      "gold_id",
+      "pred_id",
+      "meaning_correct",
+      "label_correct"
+    ],
+    "implementation_details": [
+      "Literal text-and-label matches are assigned deterministically one-to-one; remaining candidate mentions are read and judged semantically by chat assistants.",
+      "Vietnamese gold context is authoritative. English is auxiliary and does not silently repair erroneous reference annotations.",
+      "Equivalent contextual abbreviations, synonyms, orthographic variants and modifiers already explicit in the gold sentence may be accepted when entity identity remains intact.",
+      "Missing essential anatomy, clinical subtype or concept head is conservatively unmatched; uncertainty is preserved in needs_review and review_notes.",
+      "Semantic pairs with different labels are retained for diagnostics but contribute FP and FN, not TP.",
+      "No sentence is excluded for malformed output. Only previously recovered complete entities are judged; missing entities are not invented.",
+      "Micro metrics use summed counts for each configuration, never mean per-sentence F1.",
+      "All values are percentages on a 0–100 scale. This is a local assistant-judged evaluation, not the paper judge implementation or an expert-validated clinical score."
+    ]
+  },
+  "judge_records": 1800,
+  "judge_records_requiring_review": 339,
+  "current_predictions_match_judged_records": true,
+  "judge_results_sha256": "7178721ac1cad0c3382c719cce10d347ccb74afa68dd8c8dfd53e8ace0aa6987",
+  "judge_inputs_sha256": "bca035664591e08fb7aa7cc23ce027959197e4eac35f224918a5d0a6bdb5caa4",
+  "judged_source_sha256": "bca035664591e08fb7aa7cc23ce027959197e4eac35f224918a5d0a6bdb5caa4",
+  "paper_reference": "Table 3, PDF page 9",
+  "comparison_protocol_notes": {
+    "bleu": "Translation-score reference comparison; preprocessing equivalence is not verified.",
+    "judge_precision": "Different judge and malformed-output handling.",
+    "judge_recall": "Different judge and malformed-output handling.",
+    "judge_micro_f1": "Different judge and malformed-output handling.",
+    "exact_text_micro_f1": "Paper: BIO/seqeval. Ours: per-sentence exact text-and-label multiset matching."
+  },
+  "timing_notes": "Recorded inference loops; M2 sums both components. Model loading, pre-inference tokenization, evaluation and separately timed redecoding are excluded from Time (s).",
+  "figures": [
+    "experimental_results",
+    "paper_comparison",
+    "inference_throughput"
+  ]
+}

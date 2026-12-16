@@ -1,0 +1,5 @@
+﻿family,setting,samples,gold_entities,predicted_entities,tp,fp,fn,precision,recall,judge_micro_f1,exact_text_tp,exact_text_micro_f1,semantic_match_pairs,meaning_correct_wrong_label_pairs,needs_review_samples
+NLLB,M1,450,2080,2125,1036,1089,1044,48.7529,49.8077,49.2747,705,33.5315,492,161,55
+NLLB,M2,450,2080,1668,862,806,1218,51.6787,41.4423,45.9979,626,33.4045,408,172,103
+umT5,M1,450,2080,2756,589,2167,1491,21.3716,28.3173,24.3590,346,14.3093,404,161,82
+umT5,M2,450,2080,1337,489,848,1591,36.5744,23.5096,28.6216,274,16.0375,358,143,99

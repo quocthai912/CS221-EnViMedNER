@@ -1,0 +1,34 @@
+{
+  "NLLB": {
+    "M1": {
+      "bleu": 48.63,
+      "judge_precision": 44.31,
+      "judge_recall": 46.63,
+      "judge_micro_f1": 45.44,
+      "exact_text_micro_f1": 15.77
+    },
+    "M2": {
+      "bleu": 51.83,
+      "judge_precision": 43.77,
+      "judge_recall": 38.33,
+      "judge_micro_f1": 40.87,
+      "exact_text_micro_f1": 13.64
+    }
+  },
+  "umT5": {
+    "M1": {
+      "bleu": 29.85,
+      "judge_precision": 24.41,
+      "judge_recall": 29.9,
+      "judge_micro_f1": 26.88,
+      "exact_text_micro_f1": 6.01
+    },
+    "M2": {
+      "bleu": 35.98,
+      "judge_precision": 32.8,
+      "judge_recall": 19.71,
+      "judge_micro_f1": 24.62,
+      "exact_text_micro_f1": 5.17
+    }
+  }
+}

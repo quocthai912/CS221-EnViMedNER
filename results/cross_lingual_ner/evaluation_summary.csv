@@ -1,0 +1,5 @@
+﻿family,setting,samples,bleu,exact_text_precision,exact_text_recall,exact_text_micro_f1,judge_precision,judge_recall,judge_micro_f1,needs_review_samples
+NLLB,M1,450,49.4856,33.1765,33.8942,33.5315,48.7529,49.8077,49.2747,55
+NLLB,M2,450,52.1199,37.5300,30.0962,33.4045,51.6787,41.4423,45.9979,103
+umT5,M1,450,28.4946,12.5544,16.6346,14.3093,21.3716,28.3173,24.3590,82
+umT5,M2,450,33.0464,20.4936,13.1731,16.0375,36.5744,23.5096,28.6216,99

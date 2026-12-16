@@ -1,0 +1,179 @@
+{
+  "NLLB": {
+    "M1": {
+      "mini-test": {
+        "family": "NLLB",
+        "setting": "M1",
+        "split": "mini-test",
+        "batch_size": 8,
+        "samples": 450,
+        "valid_outputs": 416,
+        "invalid_outputs": 34,
+        "predicted_entities": 2125,
+        "at_generation_limit": 0,
+        "without_eos": 0,
+        "elapsed_seconds": 291.3908,
+        "samples_per_second": 1.54,
+        "max_new_tokens": 512,
+        "nested_tag_policy": "keep_outermost",
+        "label_aliases": {
+          "BIOMEDICAL_DISCIPLINE": "T091",
+          "PROFESSIONAL_GROUP": "T097"
+        },
+        "outputs_with_entities": 441,
+        "decoding_policy": "recover_complete_pairs_keep_outermost",
+        "redecoding_seconds": 0.0486,
+        "timing_scope": "Original run; redecoding timed separately"
+      }
+    },
+    "M2_translation": {
+      "mini-test": {
+        "family": "NLLB",
+        "setting": "M2_translation",
+        "split": "mini-test",
+        "batch_size": 8,
+        "samples": 450,
+        "valid_outputs": 450,
+        "invalid_outputs": 0,
+        "predicted_entities": 0,
+        "at_generation_limit": 0,
+        "without_eos": 0,
+        "elapsed_seconds": 85.7125,
+        "samples_per_second": 5.25,
+        "model_id": "nhuvo/nllb-600m-en-vimedner-mt-en2vi",
+        "model_revision": "bfe856138f753192b4c0904e4e0f18720bf4cdb2",
+        "max_new_tokens": 512,
+        "input_fingerprint": "4c32ddc02e44f4aef664476257e3c39f82a128663d7c1d94b11d18f277ed6127",
+        "decoding_policy": "none"
+      }
+    },
+    "M2_ner_vi": {
+      "mini-test": {
+        "family": "NLLB",
+        "setting": "M2_ner_vi",
+        "split": "mini-test",
+        "batch_size": 8,
+        "samples": 450,
+        "valid_outputs": 419,
+        "invalid_outputs": 31,
+        "predicted_entities": 1668,
+        "at_generation_limit": 0,
+        "without_eos": 0,
+        "elapsed_seconds": 253.2135,
+        "samples_per_second": 1.78,
+        "model_id": "nhuvo/nllb-600m-en-vimedner-ner-vi",
+        "model_revision": "0fcb889932853b9b3396e3a6d34a73f9b2d22557",
+        "max_new_tokens": 512,
+        "input_fingerprint": "50c45ef660ea79756770e335b9062966d0348c5a088006e7362c490deb3cef52",
+        "decoding_policy": "recover_complete_pairs_keep_outermost"
+      }
+    },
+    "M2": {
+      "mini-test": {
+        "family": "NLLB",
+        "setting": "M2",
+        "split": "mini-test",
+        "samples": 450,
+        "batch_size": 8,
+        "max_new_tokens": 512,
+        "predicted_entities": 1668,
+        "outputs_without_entities": 15,
+        "outputs_with_structural_errors": 16,
+        "translation_at_generation_limit": 0,
+        "ner_at_generation_limit": 0,
+        "translation_seconds": 85.7125,
+        "ner_seconds": 253.2135,
+        "elapsed_seconds": 338.926,
+        "samples_per_second": 1.33,
+        "timing_scope": "Component inference times; excludes model loading and intermediate tokenization",
+        "decoding_policy": "recover_complete_pairs_keep_outermost"
+      }
+    }
+  },
+  "umT5": {
+    "M1": {
+      "mini-test": {
+        "family": "umT5",
+        "setting": "M1",
+        "split": "mini-test",
+        "batch_size": 8,
+        "samples": 450,
+        "valid_outputs": 407,
+        "invalid_outputs": 43,
+        "predicted_entities": 2756,
+        "at_generation_limit": 6,
+        "without_eos": 6,
+        "elapsed_seconds": 418.3512,
+        "samples_per_second": 1.08,
+        "model_id": "nhuvo/umt5-base-en-vimedner-direct-trans-ner-en2vi",
+        "model_revision": "16d7cde1e7a843489815650eee39334604a17e8d",
+        "max_new_tokens": 512,
+        "input_fingerprint": "cf70a2a5d82b86105b0a49faf85ee28d257477e4bea214a445050e8e76f3dd61",
+        "decoding_policy": "recover_complete_pairs_keep_outermost"
+      }
+    },
+    "M2_translation": {
+      "mini-test": {
+        "family": "umT5",
+        "setting": "M2_translation",
+        "split": "mini-test",
+        "batch_size": 8,
+        "samples": 450,
+        "valid_outputs": 450,
+        "invalid_outputs": 0,
+        "predicted_entities": 0,
+        "at_generation_limit": 0,
+        "without_eos": 0,
+        "elapsed_seconds": 132.7039,
+        "samples_per_second": 3.39,
+        "model_id": "nhuvo/umt5-base-en-vimedner-mt-en2vi",
+        "model_revision": "2aa850f59b93e3307b7617cccf5c51f005550c3e",
+        "max_new_tokens": 512,
+        "input_fingerprint": "e561b936b62bedfd10c28bf64f02f33239c4d8fd8748326d928aa0f7b46d91f4",
+        "decoding_policy": "none"
+      }
+    },
+    "M2_ner_vi": {
+      "mini-test": {
+        "family": "umT5",
+        "setting": "M2_ner_vi",
+        "split": "mini-test",
+        "batch_size": 8,
+        "samples": 450,
+        "valid_outputs": 440,
+        "invalid_outputs": 10,
+        "predicted_entities": 1337,
+        "at_generation_limit": 2,
+        "without_eos": 2,
+        "elapsed_seconds": 285.0301,
+        "samples_per_second": 1.58,
+        "model_id": "nhuvo/umt5-base-en-vimedner-ner-vi",
+        "model_revision": "6295b92470937e12bb00a9954a76c929bdf1c39f",
+        "max_new_tokens": 512,
+        "input_fingerprint": "febb87af4b806aac474b56f13e4382d82e6b992cf08f091268bcb139d31eb20d",
+        "decoding_policy": "recover_complete_pairs_keep_outermost"
+      }
+    },
+    "M2": {
+      "mini-test": {
+        "family": "umT5",
+        "setting": "M2",
+        "split": "mini-test",
+        "samples": 450,
+        "batch_size": 8,
+        "max_new_tokens": 512,
+        "predicted_entities": 1337,
+        "outputs_without_entities": 7,
+        "outputs_with_structural_errors": 3,
+        "translation_at_generation_limit": 0,
+        "ner_at_generation_limit": 2,
+        "translation_seconds": 132.7039,
+        "ner_seconds": 285.0301,
+        "elapsed_seconds": 417.734,
+        "samples_per_second": 1.08,
+        "timing_scope": "Component inference times; excludes model loading and intermediate tokenization",
+        "decoding_policy": "recover_complete_pairs_keep_outermost"
+      }
+    }
+  }
+}

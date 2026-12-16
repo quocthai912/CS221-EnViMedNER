@@ -1,0 +1,5 @@
+﻿Family,Setting,Split,Samples,Batch Size,Max New Tokens,Time (s),Samples/s,Redecode (s),Timing Scope
+NLLB,M1,mini-test,450,8,512,291.3908,1.5443,0.0486,Original run; redecoding timed separately
+NLLB,M2,mini-test,450,8,512,338.9260,1.3277,,Component inference times; excludes model loading and intermediate tokenization
+umT5,M1,mini-test,450,8,512,418.3512,1.0757,,Recorded inference loop; excludes model loading and pre-inference tokenization
+umT5,M2,mini-test,450,8,512,417.7340,1.0772,,Component inference times; excludes model loading and intermediate tokenization

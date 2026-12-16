@@ -1,0 +1,142 @@
+{
+  "NLLB": {
+    "M1": {
+      "mini-test": {
+        "family": "NLLB",
+        "setting": "M1",
+        "split": "mini-test",
+        "total_samples": 450,
+        "evaluated_samples": 450,
+        "excluded_samples": 0,
+        "raw_gold_entities": 2086,
+        "gold_entities": 2080,
+        "predicted_entities": 2125,
+        "outputs_without_entities": 9,
+        "outputs_with_structural_errors": 25,
+        "true_positives": 705,
+        "false_positives": 1420,
+        "false_negatives": 1375,
+        "metrics": {
+          "bleu": 49.4856,
+          "exact_text_precision": 33.1765,
+          "exact_text_recall": 33.8942,
+          "exact_text_micro_f1": 33.5315
+        },
+        "evaluation_protocol": {
+          "entity_matching": "Exact text and label, per-sentence multiset matching",
+          "text_normalization": "None",
+          "reference_spans": "Deduplicate, keep outermost, merge same-label overlaps",
+          "prediction_decoding": "Recover complete pairs; keep outermost",
+          "bleu_input": "Decoded text; unresolved malformed fragments retained",
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "judge_f1": "Not computed",
+          "paper_exact_evaluator_equivalence": "Not verified"
+        }
+      }
+    },
+    "M2": {
+      "mini-test": {
+        "family": "NLLB",
+        "setting": "M2",
+        "split": "mini-test",
+        "total_samples": 450,
+        "evaluated_samples": 450,
+        "excluded_samples": 0,
+        "raw_gold_entities": 2086,
+        "gold_entities": 2080,
+        "predicted_entities": 1668,
+        "outputs_without_entities": 15,
+        "outputs_with_structural_errors": 16,
+        "true_positives": 626,
+        "false_positives": 1042,
+        "false_negatives": 1454,
+        "metrics": {
+          "bleu": 52.1199,
+          "exact_text_precision": 37.53,
+          "exact_text_recall": 30.0962,
+          "exact_text_micro_f1": 33.4045
+        },
+        "evaluation_protocol": {
+          "entity_matching": "Exact text and label, per-sentence multiset matching",
+          "text_normalization": "None",
+          "reference_spans": "Deduplicate, keep outermost, merge same-label overlaps",
+          "prediction_decoding": "Recover complete pairs; keep outermost",
+          "bleu_input": "Decoded text; unresolved malformed fragments retained",
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "judge_f1": "Not computed",
+          "paper_exact_evaluator_equivalence": "Not verified"
+        }
+      }
+    }
+  },
+  "umT5": {
+    "M1": {
+      "mini-test": {
+        "family": "umT5",
+        "setting": "M1",
+        "split": "mini-test",
+        "total_samples": 450,
+        "evaluated_samples": 450,
+        "excluded_samples": 0,
+        "raw_gold_entities": 2086,
+        "gold_entities": 2080,
+        "predicted_entities": 2756,
+        "outputs_without_entities": 0,
+        "outputs_with_structural_errors": 43,
+        "true_positives": 346,
+        "false_positives": 2410,
+        "false_negatives": 1734,
+        "metrics": {
+          "bleu": 28.4946,
+          "exact_text_precision": 12.5544,
+          "exact_text_recall": 16.6346,
+          "exact_text_micro_f1": 14.3093
+        },
+        "evaluation_protocol": {
+          "entity_matching": "Exact text and label, per-sentence multiset matching",
+          "text_normalization": "None",
+          "reference_spans": "Deduplicate, keep outermost, merge same-label overlaps",
+          "prediction_decoding": "Recover complete pairs; keep outermost",
+          "bleu_input": "Decoded text; unresolved malformed fragments retained",
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "judge_f1": "Not computed",
+          "paper_exact_evaluator_equivalence": "Not verified"
+        }
+      }
+    },
+    "M2": {
+      "mini-test": {
+        "family": "umT5",
+        "setting": "M2",
+        "split": "mini-test",
+        "total_samples": 450,
+        "evaluated_samples": 450,
+        "excluded_samples": 0,
+        "raw_gold_entities": 2086,
+        "gold_entities": 2080,
+        "predicted_entities": 1337,
+        "outputs_without_entities": 7,
+        "outputs_with_structural_errors": 3,
+        "true_positives": 274,
+        "false_positives": 1063,
+        "false_negatives": 1806,
+        "metrics": {
+          "bleu": 33.0464,
+          "exact_text_precision": 20.4936,
+          "exact_text_recall": 13.1731,
+          "exact_text_micro_f1": 16.0375
+        },
+        "evaluation_protocol": {
+          "entity_matching": "Exact text and label, per-sentence multiset matching",
+          "text_normalization": "None",
+          "reference_spans": "Deduplicate, keep outermost, merge same-label overlaps",
+          "prediction_decoding": "Recover complete pairs; keep outermost",
+          "bleu_input": "Decoded text; unresolved malformed fragments retained",
+          "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "judge_f1": "Not computed",
+          "paper_exact_evaluator_equivalence": "Not verified"
+        }
+      }
+    }
+  }
+}
