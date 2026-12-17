@@ -71,7 +71,7 @@ def masthead():
             f'<circle cx="{x}" cy="{far}" r="2.7" fill="#a6baff"/>'
         )
     return (
-        '<header class="mast"><div><span class="eyebrow">CS221 &nbsp; / &nbsp; Xử lý ngôn ngữ tự nhiên</span>'
+        '<header class="mast"><div><span class="eyebrow">CS221 / Xử lý ngôn ngữ tự nhiên</span>'
         "<h1>EnViMedNER <i>Explorer</i></h1></div>"
         '<svg aria-hidden="true" viewBox="0 0 506 80">' + "".join(strands) + "</svg></header>"
     )
@@ -79,7 +79,10 @@ def masthead():
 
 def case_note(example):
     if not example:
-        return ""
+        return (
+            '<aside class="note"><small>Văn bản tự nhập</small>'
+            "<p>Kết quả chỉ để tham khảo. Không có đáp án đối chiếu.</p></aside>"
+        )
     return (
         f'<aside class="note"><small>Thực nghiệm đã lưu</small><p>{escape(example.note)}</p>'
         f"<code>{example.sample_id}</code></aside>"
@@ -111,6 +114,8 @@ def live_tab(english):
                     container=False,
                     elem_classes="cases",
                 )
+                custom_label = "＋ Nhập văn bản của bạn"
+                custom = gr.Button(custom_label, elem_classes="custom")
                 note = gr.HTML(case_note(first))
             with gr.Column(scale=3, min_width=320, elem_classes="desk"):
                 title = "Dịch và nhận diện" if english else "Nhận diện thực thể"
@@ -119,7 +124,7 @@ def live_tab(english):
                 if english:
                     mode = gr.Radio(
                         [
-                            ("M1 · Dịch kèm thẻ", "M1"),
+                            ("M1 · Dịch và nhận diện cùng lúc", "M1"),
                             ("M2 · Dịch rồi nhận diện", "M2"),
                             ("So sánh M1 và M2", "both"),
                         ],
@@ -132,14 +137,17 @@ def live_tab(english):
                 else:
                     mode = gr.State(SMALL)
                 with gr.Column(elem_classes="editor", min_width=0):
+                    editor_id = "source-en" if english else "source-vi"
                     source = gr.Textbox(
+                        elem_id=editor_id,
                         value=first.source,
                         label="Văn bản tiếng Anh" if english else "Văn bản tiếng Việt",
                         lines=3,
                         max_lines=8,
                         container=False,
                         show_label=False,
-                        placeholder="Nhập câu tiếng Anh…" if english else "Nhập câu tiếng Việt…",
+                        placeholder="Nhập hoặc dán văn bản tiếng "
+                        + ("Anh…" if english else "Việt…"),
                         html_attributes=gr.InputHTMLAttributes(spellcheck=False, autocorrect="off"),
                         interactive=True,
                     )
@@ -180,27 +188,35 @@ def live_tab(english):
                     )
                 gold = gr.HTML(reference(first))
 
-        def select_case(key):
-            return cases[key].source
+        def select_case(key=None):
+            text = cases[key].source if key else ""
+            return text, *edit(text, key)
 
-        def edit(text):
-            case = next((item for item in cases.values() if item.source == text), None)
+        def edit(text, key):
+            case = cases.get(key)
+            if case and case.source != text:
+                case = None
             return (
                 case.sample_id if case else None,
                 case_note(case),
                 reference(case),
+                gr.update(value=custom_label if case or not text else "Xóa văn bản"),
                 gr.update(visible=False),
                 "",
             )
 
         quick = {"queue": False, "show_progress": "hidden"}
-        sample.input(select_case, sample, source, **quick)
-        source.change(
-            edit, source, [sample, note, gold, panel, status], trigger_mode="always_last", **quick
+        context = [sample, note, gold, custom, panel, status]
+        sample.input(select_case, sample, [source, *context], **quick)
+        custom.click(select_case, outputs=[source, *context], **quick).then(
+            None,
+            js=f"() => document.querySelector('#{editor_id} textarea')?.focus()",
+            **quick,
         )
+        source.change(edit, [source, sample], context, trigger_mode="always_last", **quick)
         if english:
             mode.input(lambda: (gr.update(visible=False), ""), outputs=[panel, status], **quick)
-        controls = [run, source, sample] + ([mode] if english else [])
+        controls = [run, source, sample, custom] + ([mode] if english else [])
 
         def busy():
             return [
@@ -224,13 +240,13 @@ def live_tab(english):
             concurrency_limit=1,
             show_progress_on=status,
         ).then(ready, outputs=controls, **quick)
-        labels.input(render, [state, labels], output, **quick)
+        labels.change(render, [state, labels], output, trigger_mode="always_last", **quick)
 
 
 def archives():
     with gr.Tab("Kết quả thực nghiệm", elem_classes="archive"):
         gr.Markdown(
-            "### Nhận diện tiếng Việt\nKết quả đã lưu trong `results/` · Thang điểm 0–100. "
+            "### Nhận diện tiếng Việt\nKết quả đã lưu trong `results/` · Thang điểm 0-100. "
             "Cột có dấu * lấy từ bài báo."
         )
         gr.HTML(
@@ -279,29 +295,55 @@ def archives():
             "Khác biệt về giám khảo và xử lý lỗi khiến chênh lệch với Bảng 3 chưa đủ để kết luận vượt tác giả."
         )
         gr.Markdown("### Ví dụ đã chấm ngữ nghĩa")
-        for record in examples():
-            title = f"NLLB-{record['setting']} · {record['sample_id']}"
-            if record["needs_review"]:
-                title += " · Cần rà soát"
-            with gr.Accordion(title, open=False):
-                gr.HTML(
-                    "<p>"
-                    + escape(record["english_source"])
-                    + "</p><p><b>Tham chiếu</b> · "
-                    + escape(record["gold"]["text"])
-                    + "</p><p><b>Dự đoán</b> · "
-                    + escape(record["prediction"]["text"])
-                    + "</p>"
-                    + table(["Tham chiếu", "Dự đoán", "Kết quả"], judgments(record))
-                )
-        with gr.Accordion("Biểu đồ từ các sổ tay", open=False):
-            for folder, file, title in [
-                (VI, "paper_comparison_test", "Tiếng Việt · test"),
-                (CROSS, "paper_comparison", "Anh → Việt · mini-test"),
-            ]:
-                gr.Image(
-                    value=str(folder / "figures" / f"{file}.png"), label=title, interactive=False
-                )
+        gr.HTML(review_examples(examples()))
+        gr.Markdown("### So sánh với bài báo")
+        charts = {
+            "Tiếng Việt · test": VI / "figures/paper_comparison_test.png",
+            "Anh → Việt · mini-test": CROSS / "figures/paper_comparison.png",
+        }
+        with gr.Column(elem_classes="charts"):
+            chart = gr.Radio(
+                list(charts),
+                value=next(iter(charts)),
+                label="Biểu đồ",
+                show_label=False,
+                container=False,
+                elem_classes="modes",
+            )
+            figure = gr.Image(
+                value=str(next(iter(charts.values()))),
+                show_label=False,
+                interactive=False,
+                buttons=["fullscreen", "download"],
+                format="png",
+            )
+            chart.input(lambda title: str(charts[title]), chart, figure, show_progress="hidden")
+
+
+def review_examples(records):
+    groups = {}
+    for record in records:
+        groups.setdefault(record["sample_id"], []).append(record)
+    sections = []
+    for index, (key, group) in enumerate(groups.items()):
+        first = group[0]
+        columns = []
+        for record in group:
+            flag = '<span class="flag">Cần rà soát</span>' if record["needs_review"] else ""
+            columns.append(
+                f'<article><div class="review-title">NLLB-{escape(record["setting"])}{flag}</div>'
+                f"<p>{escape(record['prediction']['text'])}</p>"
+                + table(["Tham chiếu", "Dự đoán", "Kết quả"], judgments(record))
+                + "</article>"
+            )
+        expanded = " open" if index == 0 else ""
+        sections.append(
+            f'<details class="review"{expanded}><summary>'
+            f"<span>{escape(first['english_source'])}</span><small>{escape(key)}</small></summary>"
+            f'<div class="baseline"><strong>Tham chiếu</strong>{escape(first["gold"]["text"])}</div>'
+            f'<div class="comparison">{"".join(columns)}</div></details>'
+        )
+    return "".join(sections)
 
 
 def build():

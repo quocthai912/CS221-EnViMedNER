@@ -61,13 +61,19 @@ HUES = dict(
 
 
 def table(headers, rows):
-    def cell(v):
+    def cell(header, v):
+        if header == "Kết quả":
+            tone = "correct" if v == "Đúng" else "incorrect"
+            return f'<td><span class="verdict {tone}">{escape(v)}</span></td>'
         if v in HUES:
             return f'<td><span class="code" style="--h:{HUES[v]}">{v}</span></td>'
         return f"<td>{escape(str(v))}</td>"
 
     head = "".join(f"<th>{escape(h)}</th>" for h in headers)
-    body = "".join("<tr>" + "".join(cell(v) for v in row) + "</tr>" for row in rows)
+    body = "".join(
+        "<tr>" + "".join(cell(h, v) for h, v in zip(headers, row, strict=True)) + "</tr>"
+        for row in rows
+    )
     return f'<div class="gridbox"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 

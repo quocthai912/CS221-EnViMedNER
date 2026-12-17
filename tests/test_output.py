@@ -10,6 +10,16 @@ from envimedner.output import NAMES, export, render
 
 
 class OutputTests(unittest.TestCase):
+    def test_review_groups_and_flags(self):
+        from envimedner.app import review_examples
+
+        records = examples()
+        html = review_examples(records)
+        self.assertEqual(html.count("<details"), len({r["sample_id"] for r in records}))
+        self.assertEqual(html.count("<article>"), len(records))
+        self.assertEqual(html.count("Cần rà soát"), sum(r["needs_review"] for r in records))
+        self.assertEqual(html.count('class="verdict '), sum(len(judgments(r)) for r in records))
+
     def test_saved_tables(self):
         self.assertEqual(len(vietnamese_scores()), 4)
         self.assertEqual(
@@ -35,6 +45,10 @@ class OutputTests(unittest.TestCase):
         self.assertIn("Chất hóa học", html)
         self.assertNotIn("Cấu trúc giải phẫu", html)
         self.assertIn("&lt;T103&gt;", html)
+        for cleared in ([], None):
+            restored = render([record], cleared)
+            self.assertEqual(restored.count("<mark "), 2)
+            self.assertIn("Cấu trúc giải phẫu", restored)
         with tempfile.TemporaryDirectory() as folder:
             data, sheet = export([record], folder)
             result = json.loads(Path(data).read_text(encoding="utf8"))[0]
