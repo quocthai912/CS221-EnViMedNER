@@ -66,10 +66,10 @@ Trong Chrome, lượt so sánh câu trên mất 56,77 giây khi M1 đã nạp s�
 
 | Đường dẫn | Vai trò |
 | --- | --- |
-| `src/envimedner/app.py` và `style.css` | Ba tab Gradio, sự kiện và giao diện |
-| `src/envimedner/resources.py` | Phiên bản, tải và kiểm tra tài nguyên |
-| `src/envimedner/inference.py` | Nạp mô hình, quản lý GPU, mã hóa và suy luận |
-| `src/envimedner/decoding.py` | Ánh xạ vị trí, BIO và phục hồi cặp thẻ từ sổ tay 02–03 |
-| `src/envimedner/output.py` | Tên loại tiếng Việt, tô màu, lọc và xuất tệp |
-| `src/envimedner/experiments.py` | Đọc bảng, câu mẫu và đáp án nghiệm thu |
+| `app/src/envimedner/app.py` và `app/src/envimedner/style.css` | Ba tab Gradio, sự kiện và giao diện |
+| `app/src/envimedner/resources.py` | Phiên bản, tải và kiểm tra tài nguyên |
+| `app/src/envimedner/inference.py` | Nạp mô hình, quản lý GPU, mã hóa và suy luận |
+| `app/src/envimedner/decoding.py` | Ánh xạ vị trí, BIO và phục hồi cặp thẻ từ sổ tay 02–03 |
+| `app/src/envimedner/output.py` | Tên loại tiếng Việt, tô màu, lọc và xuất tệp |
+| `app/src/envimedner/experiments.py` | Đọc bảng, câu mẫu và đáp án nghiệm thu |
 | `tests/` | Kiểm thử đơn vị và kiểm thử trực tiếp có thể bật riêng |
