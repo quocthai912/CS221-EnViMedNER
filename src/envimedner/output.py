@@ -61,10 +61,13 @@ HUES = dict(
 
 
 def table(headers, rows):
+    def cell(v):
+        if v in HUES:
+            return f'<td><span class="code" style="--h:{HUES[v]}">{v}</span></td>'
+        return f"<td>{escape(str(v))}</td>"
+
     head = "".join(f"<th>{escape(h)}</th>" for h in headers)
-    body = "".join(
-        "<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in row) + "</tr>" for row in rows
-    )
+    body = "".join("<tr>" + "".join(cell(v) for v in row) + "</tr>" for row in rows)
     return f'<div class="gridbox"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -86,7 +89,11 @@ def highlight(result, labels):
         cursor = end
         rows.append([entity["text"], code, NAMES[code], start, end])
     parts.append(escape(text[cursor:]))
-    count = f"{len(rows)} / {len(result['entities'])} thực thể"
+    count = (
+        f"{len(rows)} thực thể"
+        if not labels
+        else f"{len(rows)} / {len(result['entities'])} thực thể"
+    )
     details = table(["Thực thể", "Mã", "Loại", "Bắt đầu", "Kết thúc"], rows) if rows else ""
     return f'<div class="passage">{"".join(parts)}</div><p class="count">{count}</p>{details}'
 
@@ -104,17 +111,17 @@ def render(results, labels=None):
         body = f'<div class="heading"><strong>{title}</strong><span>{timing}</span></div>'
         for warning in result["warnings"]:
             body += f'<p class="notice">{escape(warning)}</p>'
+        if result.get("generated_text") is not None:
+            body += "<h4>Bản dịch sau giải mã</h4>"
+        if not result["entities"]:
+            body += '<p class="notice">Không tìm thấy thực thể hợp lệ.</p>'
+        body += highlight(result, labels)
         if result.get("translation_text"):
             body += (
                 '<h4>Bản dịch trung gian</h4><div class="plain">'
                 + escape(result["translation_text"])
                 + "</div>"
             )
-        if result.get("generated_text") is not None:
-            body += "<h4>Bản dịch sau giải mã</h4>"
-        if not result["entities"]:
-            body += '<p class="notice">Không tìm thấy thực thể hợp lệ.</p>'
-        body += highlight(result, labels)
         heading, raw = (
             ("Đầu ra có thẻ", result["generated_text"])
             if "generated_text" in result
