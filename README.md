@@ -28,9 +28,11 @@ Dùng Windows x64, trình điều khiển NVIDIA tương thích CUDA 13.0 và [u
 
 ## Kịch bản trình diễn
 
-1. Ở **Tiếng Việt**, chọn **Aspirin** rồi nhấn **Nhận diện thực thể**. Mở **Phân đoạn từ** để giải thích VnCoreNLP. ViPubMedDeBERTa-xsmall chọn nhãn ở mảnh đầu của từng từ và bỏ cụm không bắt đầu bằng nhãn B tương ứng. Vị trí tính trên câu gốc, từ 0 theo khoảng `[start, end)`.
-2. Ở **Anh → Việt**, chọn **Chuyển hóa adenosine** và chạy **M1**. Mở **Đầu ra có thẻ** để đối chiếu với bản dịch. Bộ giải mã chỉ lấy cặp thẻ hoàn chỉnh và giữ thực thể ngoài cùng. Câu có lỗi vẫn có thể có thực thể hợp lệ.
-3. Chạy **M2** hoặc **So sánh M1 và M2** với cùng câu. M2 dùng trọng số dịch trước rồi dùng trọng số nhận diện tiếng Việt của NLLB. Đối chiếu bản dịch trung gian với câu sau giải mã. Vị trí tính trên câu tiếng Việt sau giải mã của từng mô hình.
+Mỗi tab có hai câu **Khớp đáp án** và hai câu **Phân tích lỗi** lấy nguyên văn từ `results/cross_lingual_ner/judge_inputs.json`. Khung **Đáp án tham chiếu** hiển thị chú giải tiếng Việt đã chuẩn hóa. Ghi chú bên trái giải thích dự đoán từ lần thực nghiệm đã lưu. Kết quả trực tiếp chỉ xuất hiện sau khi bấm chạy. Khi sửa câu mẫu, ứng dụng ẩn đáp án và ghi chú để tránh so sánh với sai câu.
+
+1. Ở **Tiếng Việt**, chọn **Nhịp tim chậm** rồi nhấn **Nhận diện thực thể**. Mở **Phân đoạn từ** để giải thích VnCoreNLP. ViPubMedDeBERTa-xsmall chọn nhãn ở mảnh đầu của từng từ và bỏ cụm không bắt đầu bằng nhãn B tương ứng. Vị trí tính trên câu gốc, từ 0 theo khoảng `[start, end)`.
+2. Ở **Anh → Việt**, chọn **Voriconazole** và chạy **M1**. Mở **Đầu ra có thẻ** để đối chiếu với bản dịch. Bộ giải mã chỉ lấy cặp thẻ hoàn chỉnh và giữ thực thể ngoài cùng. Câu có lỗi vẫn có thể có thực thể hợp lệ.
+3. Chạy **M2** hoặc **So sánh M1 và M2** với cùng câu. Cả hai nhận đúng tên thuốc và cụm “phân tích dữ liệu dọc” trong lần kiểm tra. Tiếp theo chọn **Điều trị bằng atropine** để phân tích lỗi M1 gộp tên thuốc vào cụm điều trị. M2 dùng trọng số dịch trước rồi dùng trọng số nhận diện tiếng Việt của NLLB. Đối chiếu bản dịch trung gian với câu sau giải mã. Vị trí tính trên câu tiếng Việt sau giải mã của từng mô hình.
 4. Chọn một hoặc nhiều mã để lọc. Xóa lựa chọn để xem lại tất cả. **Tải JSON** giữ đầy đủ kết quả, **Tải CSV** xuất từng thực thể cùng ngữ cảnh. Câu không có thực thể vẫn có một dòng với các ô thực thể rỗng. CSV thêm dấu nháy đơn trước nội dung có thể bị bảng tính đọc như công thức. Dùng JSON khi cần giữ nguyên từng ký tự.
 5. Mở **Kết quả thực nghiệm** để so sánh xsmall và base, NLLB và umT5. Xem các ví dụ đã chấm và biểu đồ. F1 thuộc các tập có đáp án đã lưu. Điểm nguyên văn và ngữ nghĩa Anh → Việt có khác biệt về giao thức so với bài báo. Không suy ra nhóm đã vượt tác giả.
 
@@ -58,7 +60,7 @@ Remove-Item Env:EXPLORER_LIVE
 
 Ngày 17/12/2026, máy chạy Windows với Python 3.12.15, uv 0.13.5, PyTorch 2.11.0+cu130, Transformers 5.20.2, Gradio 6.33.1 và RTX 4050 Laptop 6 GiB. Cả 10 kiểm thử đều qua khi bật `EXPLORER_LIVE`. Với mẫu `abs0600_sent12`, văn bản có thẻ, câu giải mã và thực thể của M1 và M2 khớp dự đoán đã lưu. Bản dịch trung gian M2 cũng khớp.
 
-Trong Chrome, lượt so sánh câu trên mất 56,77 giây khi M1 đã nạp sẵn. M2 chiếm 43,82 giây, gồm 22,36 giây nạp trọng số. Đây là số đo một lần trên máy trình diễn. Hãy dành thời gian cho bước nạp trước khi chuyển mô hình. Có thể dùng câu **Aspirin** để giải thích nhanh từng bước của M2.
+Trong Chrome, lượt so sánh câu trên mất 56,77 giây khi M1 đã nạp sẵn. M2 chiếm 43,82 giây, gồm 22,36 giây nạp trọng số. Đây là số đo một lần trên máy trình diễn. Hãy dành thời gian cho bước nạp trước khi chuyển mô hình. Với bộ ví dụ mới, dùng **Voriconazole** để giải thích từng bước của M2.
 
 ## Tổ chức mã
 
@@ -69,5 +71,5 @@ Trong Chrome, lượt so sánh câu trên mất 56,77 giây khi M1 đã nạp s�
 | `src/envimedner/inference.py` | Nạp mô hình, quản lý GPU, mã hóa và suy luận |
 | `src/envimedner/decoding.py` | Ánh xạ vị trí, BIO và phục hồi cặp thẻ từ sổ tay 02–03 |
 | `src/envimedner/output.py` | Tên loại tiếng Việt, tô màu, lọc và xuất tệp |
-| `src/envimedner/experiments.py` | Đọc bảng và ví dụ nghiệm thu |
+| `src/envimedner/experiments.py` | Đọc bảng, câu mẫu và đáp án nghiệm thu |
 | `tests/` | Kiểm thử đơn vị và kiểm thử trực tiếp có thể bật riêng |
