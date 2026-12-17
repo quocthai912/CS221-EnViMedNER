@@ -3,10 +3,15 @@
 import hashlib
 import json
 import shutil
+import subprocess
+import sys
 import time
+import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from http.client import IncompleteRead
+from importlib import metadata
 from pathlib import Path
+from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,7 +60,7 @@ def fetch_range(url, start, end):
             time.sleep(2**attempt)
 
 
-def download_weights(url, part, size):
+def download_large_file(url, part, size):
     # Append in order so a later run can resume at the current file size.
     offset = part.stat().st_size if part.exists() else 0
     chunk = 8 * 1024**2
@@ -67,7 +72,7 @@ def download_weights(url, part, size):
             ]
             for job in jobs:
                 out.write(job.result())
-            print(part.parent.name[:8], out.tell() * 100 // size, "%", flush=True)
+            print(part.relative_to(CACHE), out.tell() * 100 // size, "%", flush=True)
 
 
 def download(url, path, size=None, digest=None):
@@ -78,7 +83,7 @@ def download(url, path, size=None, digest=None):
             if not path.exists() or (size and path.stat().st_size != size):
                 print("Đang tải", path.relative_to(CACHE), flush=True)
                 if size and size > 100 * 1024**2:
-                    download_weights(url, part, size)
+                    download_large_file(url, part, size)
                 else:
                     with urlopen(url, timeout=90) as response, part.open("wb") as out:
                         shutil.copyfileobj(response, out, 1024 * 1024)
@@ -118,7 +123,41 @@ def prepare(key):
     print("Đã kiểm tra", key, flush=True)
 
 
-if __name__ == "__main__":
+def install_torch():
+    """Resume the large CUDA wheel if a single uninterrupted transfer is impractical."""
+    packages = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf8"))["package"]
+    torch = next(pkg for pkg in packages if pkg["name"] == "torch")
+    try:
+        if metadata.version("torch") == torch["version"]:
+            return
+    except metadata.PackageNotFoundError:
+        pass
+    (wheel,) = torch["wheels"]
+    url = wheel["url"]
+    path = CACHE / unquote(url.rsplit("/", 1)[1])
+    if not path.exists():
+        with urlopen(Request(url, headers={"Range": "bytes=0-0"}), timeout=60) as response:
+            size = int(response.headers["Content-Range"].split("/")[-1])
+    else:
+        size = path.stat().st_size
+    download(url, path, size, wheel["hash"].removeprefix("sha256:"))
+    subprocess.run(
+        [
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            sys.executable,
+            "--no-deps",
+            "--link-mode",
+            "copy",
+            str(path),
+        ],
+        check=True,
+    )
+
+
+def prepare_all():
     with ThreadPoolExecutor(max_workers=3) as pool:
         jobs = [pool.submit(prepare, key) for key in (SMALL, "direct", "translation", "ner_vi")]
         for name, digest in VNC_FILES.items():
@@ -129,3 +168,10 @@ if __name__ == "__main__":
             )
         for job in jobs:
             job.result()
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--torch"]:
+        install_torch()
+    else:
+        prepare_all()
