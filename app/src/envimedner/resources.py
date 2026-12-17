@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 CACHE = ROOT / ".resources"
 VI = ROOT / "results/vietnamese_ner"
 CROSS = ROOT / "results/cross_lingual_ner"

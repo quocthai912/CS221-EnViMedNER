@@ -20,6 +20,7 @@ requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
+module-root = "app/src"
 module-name = "envimedner"
 
 [tool.uv]
@@ -34,4 +35,5 @@ url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.ruff]
+src = ["app/src"]
 line-length = 100
