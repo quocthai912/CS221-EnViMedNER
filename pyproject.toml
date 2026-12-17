@@ -1,0 +1,39 @@
+[project]
+name = "envimedner-explorer"
+version = "0.1.0"
+description = "Local explorer for the En-ViMedNER experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gradio==6.33.1",
+    "jdk4py==25.0.5.1",
+    "protobuf==7.37.0",
+    "py-vncorenlp==0.1.4",
+    "pyjnius==1.9.0",
+    "sentencepiece==0.2.3",
+    "seqeval==1.2.2",
+    "torch==2.11.0+cu130",
+    "transformers==5.20.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "app/src"
+module-name = "envimedner"
+
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+src = ["app/src"]
+line-length = 100
