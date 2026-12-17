@@ -124,7 +124,12 @@ def render(results, labels=None):
             f'<details><summary>{heading}</summary><div class="plain">{escape(raw)}</div></details>'
         )
         panels.append(f'<section class="prediction">{body}</section>')
-    return '<div class="panels">' + "".join(panels) + "</div>"
+    original = ""
+    if results and results[0]["mode"] in {"M1", "M2"}:
+        original = (
+            '<div class="original"><b>Câu đã dịch</b> · ' + escape(results[0]["source"]) + "</div>"
+        )
+    return original + '<div class="panels">' + "".join(panels) + "</div>"
 
 
 def spreadsheet_text(value):
