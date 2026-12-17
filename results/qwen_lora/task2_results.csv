@@ -1,0 +1,2 @@
+﻿Model,Samples,BLEU,Exact-text Precision,Exact-text Recall,Exact-text F1,Judge Precision,Judge Recall,Judge-F1,Needs review
+Qwen2.5-3B + QLoRA,450,42.0266,24.2950,21.5385,22.8338,35.7375,31.6827,33.5882,180

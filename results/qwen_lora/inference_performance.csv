@@ -1,0 +1,3 @@
+﻿Task,Device,Samples,Requested batch,Actual batches,Generation (min),Samples/s
+task1,cuda:0,450,8,"2, 8",41.6093,0.1802
+task2,cuda:1,450,8,"2, 8",41.6757,0.1800

@@ -1,0 +1,3 @@
+﻿Task,Initial step,Final step,New steps,Approx. sample presentations,Epoch fraction,Budget-run training (min)
+task1,50,250,200,4000,0.1492,55.3947
+task2,0,250,250,4000,0.1492,72.4257
