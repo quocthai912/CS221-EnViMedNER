@@ -1,0 +1,2 @@
+﻿Model,Samples,Precision,Recall,Micro-F1,Macro-F1
+Qwen2.5-3B + QLoRA,450,46.7257,38.0769,41.9603,30.1448

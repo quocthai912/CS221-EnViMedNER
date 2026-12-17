@@ -1,0 +1,2035 @@
+{
+  "dataset_id": "nhuvo/En-ViMedNER",
+  "dataset_revision": "b5201d36bed87b246d2be8f87be4fe6bc1e097da",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "seed": 42,
+  "split": "mini-test",
+  "samples_per_task": 450,
+  "environment": {
+    "python": "3.13.16",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "accelerate": "1.15.0",
+      "datasets": "4.8.5",
+      "huggingface-hub": "1.33.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "bitsandbytes": "0.51.0",
+      "trl": "1.20.0",
+      "seqeval": "1.2.2",
+      "sacrebleu": "2.6.0",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.0"
+    },
+    "cuda_version": "13.0",
+    "gpu": "Tesla T4",
+    "compute_dtype": "torch.float16",
+    "seed": 42
+  },
+  "data_preparation": {
+    "source": "nhuvo/En-ViMedNER",
+    "revision": "b5201d36bed87b246d2be8f87be4fe6bc1e097da",
+    "target_format": "Vietnamese text with inline Txxx entity tags",
+    "reference_policy": "Deduplicate, keep outermost, merge same-label overlaps; exclude sentences with unresolved cross-label overlaps",
+    "offset_fixes": [
+      {
+        "split": "dev",
+        "sample_id": "abs0641_sent03",
+        "entity_id": "vi_abs0641_sent03_ent01",
+        "text": "Mỹ",
+        "original_offsets": [
+          37,
+          38
+        ],
+        "corrected_offsets": [
+          37,
+          39
+        ]
+      }
+    ],
+    "invalid_annotations": [],
+    "excluded_samples": [
+      {
+        "split": "train",
+        "sample_id": "abs0091_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0095_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0101_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0107_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0143_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0173_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0183_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0187_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0214_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0222_sent12",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0226_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0231_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0231_sent15",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0242_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0261_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0267_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0279_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0296_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0299_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0301_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0309_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0309_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0309_sent12",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0346_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0351_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0351_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0353_sent14",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0414_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0420_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0450_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0455_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0483_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0539_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0553_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0553_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0559_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0559_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0603_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0606_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0610_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0610_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0636_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0642_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0657_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0789_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0829_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0838_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs0984_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1047_sent19",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1052_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1087_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1112_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1114_sent14",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1114_sent15",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1120_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1127_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1129_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1130_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1130_sent15",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1135_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1211_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1214_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1240_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1244_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1285_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1302_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1311_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1319_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1332_sent19",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1367_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1367_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1367_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1406_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1413_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1427_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1428_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1455_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1467_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1469_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1476_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1499_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1499_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1513_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1535_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1535_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1539_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1572_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1576_sent12",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1664_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1670_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1670_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1684_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1686_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1690_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1703_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1722_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1788_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1801_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1805_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1858_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1860_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1874_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1950_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1965_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1974_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1980_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs1987_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2099_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2109_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2146_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2149_sent14",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2174_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2179_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2185_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2209_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2248_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2263_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2275_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2288_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2338_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2350_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2355_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2399_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2409_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2544_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2553_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2578_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2631_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2643_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2667_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2667_sent12",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2676_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2809_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2841_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2860_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2863_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2941_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2955_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2974_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2974_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2977_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs2991_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3003_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3005_sent12",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3023_sent14",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3040_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3049_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3051_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3070_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3113_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3162_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3166_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3170_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3174_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3176_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3184_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3200_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3277_sent14",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3325_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3326_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3328_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3350_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3404_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3461_sent12",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3542_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3563_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3574_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3604_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3672_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3672_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3681_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3739_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3755_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3765_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3808_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3812_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3863_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3972_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs3974_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4024_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4045_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4060_sent15",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4076_sent16",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4082_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4094_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4118_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4120_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4183_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4191_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4199_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4243_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4243_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4249_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4276_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4281_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4301_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4380_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "train",
+        "sample_id": "abs4380_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0085_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0090_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0145_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0186_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0208_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0286_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0300_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0314_sent17",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0347_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0373_sent13",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0373_sent17",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0534_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0576_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0597_sent14",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0692_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0699_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0863_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0946_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs0997_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1003_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1119_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1139_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1154_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1185_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1273_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1331_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1374_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1464_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1567_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1618_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1763_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1791_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1882_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1902_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1902_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs1930_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2426_sent04",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2433_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2452_sent17",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2550_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2635_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2668_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2737_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs2761_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3018_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3043_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3164_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3215_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3442_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3452_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3452_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3504_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3510_sent03",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3521_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3606_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3607_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3630_sent08",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3643_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3757_sent11",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3791_sent07",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3829_sent10",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3838_sent06",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3858_sent15",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs3859_sent02",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs4016_sent09",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs4057_sent01",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs4109_sent05",
+        "reason": "Unresolved cross-label overlap"
+      },
+      {
+        "split": "dev",
+        "sample_id": "abs4272_sent08",
+        "reason": "Unresolved cross-label overlap"
+      }
+    ],
+    "splits": {
+      "train": {
+        "source_samples": 27013,
+        "prepared_samples": 26815,
+        "excluded_samples": 198,
+        "raw_vi_entities": 122017,
+        "normalized_vi_entities": 116926
+      },
+      "dev": {
+        "source_samples": 8932,
+        "prepared_samples": 8864,
+        "excluded_samples": 68,
+        "raw_vi_entities": 40844,
+        "normalized_vi_entities": 39001
+      },
+      "mini-test": {
+        "source_samples": 450,
+        "prepared_samples": 450,
+        "excluded_samples": 0,
+        "raw_vi_entities": 2086,
+        "normalized_vi_entities": 2080
+      }
+    }
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": "all-linear",
+    "bias": "none"
+  },
+  "quantization": {
+    "quant_type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "float16"
+  },
+  "training_budget": {
+    "target_step": 250,
+    "max_training_seconds": 9000,
+    "backup_steps": 50,
+    "save_total_limit": 2
+  },
+  "training_hyperparameters": {
+    "learning_rate": 0.0001,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "warmup_steps": 151,
+    "lr_scheduler_type": "linear",
+    "weight_decay": 0.01,
+    "optim": "adamw_torch",
+    "max_grad_norm": 1.0
+  },
+  "scheduler_horizon_preserved": 5028,
+  "training_summaries": {
+    "task1": {
+      "task": "task1",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "initial_checkpoint": "/kaggle/working/qwen_lora/task1/checkpoints/checkpoint-50",
+      "initial_step": 50,
+      "final_step": 250,
+      "target_step": 250,
+      "target_reached": true,
+      "stop_reason": "step_limit",
+      "training_seconds_this_budget_run": 3323.6829373679993,
+      "max_training_seconds": 9000,
+      "effective_batch_size": 16,
+      "total_sample_presentations_approx": 4000,
+      "actual_epoch_fraction": 0.14916467780429593,
+      "scheduler_horizon_preserved": 5028,
+      "dev_evaluation": false,
+      "model_selection": "Final budget endpoint; no dev selection",
+      "adapter_directory": "/kaggle/working/qwen_lora/parallel_250/task1/adapter",
+      "latest_checkpoint": "/kaggle/working/qwen_lora/parallel_250/task1/checkpoints/checkpoint-250",
+      "training_fingerprint": "464ff5c54d4eddfd",
+      "training_sha256": "c81fc65f67326a70145c2519a8d2bd0052894da67245710a1feda276f5b2daab",
+      "training_integrity": "Verified all rows and order by SHA-256"
+    },
+    "task2": {
+      "task": "task2",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "initial_checkpoint": null,
+      "initial_step": 0,
+      "final_step": 250,
+      "target_step": 250,
+      "target_reached": true,
+      "stop_reason": "step_limit",
+      "training_seconds_this_budget_run": 4345.544617810001,
+      "max_training_seconds": 9000,
+      "effective_batch_size": 16,
+      "total_sample_presentations_approx": 4000,
+      "actual_epoch_fraction": 0.14916467780429593,
+      "scheduler_horizon_preserved": 5028,
+      "dev_evaluation": false,
+      "model_selection": "Final budget endpoint; no dev selection",
+      "adapter_directory": "/kaggle/working/qwen_lora/parallel_250/task2/adapter",
+      "latest_checkpoint": "/kaggle/working/qwen_lora/parallel_250/task2/checkpoints/checkpoint-250",
+      "training_fingerprint": "f651bbcb5d85f595",
+      "training_sha256": "c600fb032b2bd81a6e23dbe25910a144a512e58c1489bc4464d915a686a4ec33",
+      "training_integrity": "Verified all rows and order by SHA-256"
+    }
+  },
+  "inference_identity": {
+    "task1": {
+      "task": "task1",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "adapter_sha256": "568a2477618c56c39cc794ed4dd793fea7e3ca4f9d0cddefadb5b7be4fbe7022",
+      "input_sha256": "2ad0c1120c60e0068c7d2f708cb7288a72e415306b4e5524436bdea6df0621bd",
+      "compute_dtype": "torch.float16",
+      "generation_config": {
+        "max_length": null,
+        "max_new_tokens": 768,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_mtp": null,
+        "use_cache": true,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": null,
+        "eos_token_id": [
+          151643,
+          151645
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "model_generation_config": {
+        "max_length": null,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": null,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": 1.05,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      }
+    },
+    "task2": {
+      "task": "task2",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "adapter_sha256": "95257e498f1582d3985401a89043565c9f0e66f8517cabc8d3e6398a52e36527",
+      "input_sha256": "5108b54bfd609200bd068cfc213bbcdeedcd680be2f7194c1187426ebf8cc666",
+      "compute_dtype": "torch.float16",
+      "generation_config": {
+        "max_length": null,
+        "max_new_tokens": 768,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_mtp": null,
+        "use_cache": true,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": null,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": null,
+        "eos_token_id": [
+          151643,
+          151645
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      },
+      "model_generation_config": {
+        "max_length": null,
+        "max_new_tokens": null,
+        "min_length": null,
+        "min_new_tokens": null,
+        "early_stopping": null,
+        "max_time": null,
+        "stop_strings": null,
+        "do_sample": false,
+        "num_beams": null,
+        "use_mtp": null,
+        "use_cache": null,
+        "cache_implementation": null,
+        "cache_config": null,
+        "max_cache_len": null,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "min_p": null,
+        "top_h": null,
+        "typical_p": null,
+        "epsilon_cutoff": null,
+        "eta_cutoff": null,
+        "repetition_penalty": 1.05,
+        "encoder_repetition_penalty": null,
+        "length_penalty": null,
+        "no_repeat_ngram_size": null,
+        "bad_words_ids": null,
+        "renormalize_logits": null,
+        "forced_bos_token_id": null,
+        "forced_eos_token_id": null,
+        "remove_invalid_values": null,
+        "exponential_decay_length_penalty": null,
+        "suppress_tokens": null,
+        "begin_suppress_tokens": null,
+        "sequence_bias": null,
+        "token_healing": null,
+        "guidance_scale": null,
+        "watermarking_config": null,
+        "num_return_sequences": null,
+        "output_attentions": null,
+        "output_hidden_states": null,
+        "output_scores": null,
+        "output_logits": null,
+        "return_dict_in_generate": null,
+        "pad_token_id": 151643,
+        "bos_token_id": 151643,
+        "eos_token_id": [
+          151645,
+          151643
+        ],
+        "encoder_no_repeat_ngram_size": null,
+        "decoder_start_token_id": null,
+        "is_assistant": null,
+        "num_assistant_tokens": null,
+        "num_assistant_tokens_schedule": null,
+        "assistant_confidence_threshold": null,
+        "prompt_lookup_num_tokens": null,
+        "max_matching_ngram_size": null,
+        "assistant_early_exit": null,
+        "assistant_lookbehind": null,
+        "target_lookbehind": null,
+        "assistant_ensemble_weight": null,
+        "speculation_type": null,
+        "compile_config": null,
+        "disable_compile": null,
+        "continuous_batching_config": null,
+        "low_memory": null,
+        "penalty_alpha": null,
+        "dola_layers": null,
+        "diversity_penalty": null,
+        "num_beam_groups": null,
+        "constraints": null,
+        "force_words_ids": null,
+        "prefill_chunk_size": null,
+        "_from_model_config": null,
+        "transformers_version": "5.20.2"
+      }
+    }
+  },
+  "inference_stats": {
+    "task1": {
+      "task": "task1",
+      "split": "mini-test",
+      "expected_samples": 450,
+      "samples": 450,
+      "complete": true,
+      "reused_samples": 0,
+      "new_samples": 450,
+      "requested_batch_size": 8,
+      "actual_batch_sizes": [
+        2,
+        8
+      ],
+      "oom_retries_this_run": 0,
+      "predicted_entities": 1695,
+      "outputs_with_format_errors": 0,
+      "outputs_with_alignment_failure": 14,
+      "outputs_without_entities": 22,
+      "at_generation_limit": 0,
+      "without_eos": 0,
+      "generation_seconds_total": 2496.5577,
+      "generation_seconds_this_run": 2496.5577,
+      "wall_seconds_this_run": 2497.1983,
+      "generation_timing_scope": "Successful generate_tagged_batch calls across cached/new batches; excludes model loading, entity decoding, cache I/O and failed attempts",
+      "raw_cache": "/kaggle/working/qwen_lora/parallel_250/inference/task1_raw_batches.json",
+      "predictions": "/kaggle/working/qwen_lora/parallel_250/inference/task1_mini-test.jsonl"
+    },
+    "task2": {
+      "task": "task2",
+      "split": "mini-test",
+      "expected_samples": 450,
+      "samples": 450,
+      "complete": true,
+      "reused_samples": 0,
+      "new_samples": 450,
+      "requested_batch_size": 8,
+      "actual_batch_sizes": [
+        2,
+        8
+      ],
+      "oom_retries_this_run": 0,
+      "predicted_entities": 1844,
+      "outputs_with_format_errors": 3,
+      "outputs_with_alignment_failure": 0,
+      "outputs_without_entities": 16,
+      "at_generation_limit": 0,
+      "without_eos": 0,
+      "generation_seconds_total": 2500.5446,
+      "generation_seconds_this_run": 2500.5446,
+      "wall_seconds_this_run": 2501.1588,
+      "generation_timing_scope": "Successful generate_tagged_batch calls across cached/new batches; excludes model loading, entity decoding, cache I/O and failed attempts",
+      "raw_cache": "/kaggle/working/qwen_lora/parallel_250/inference/task2_raw_batches.json",
+      "predictions": "/kaggle/working/qwen_lora/parallel_250/inference/task2_mini-test.jsonl"
+    }
+  },
+  "automatic_evaluation": {
+    "task1": {
+      "task": "task1",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "split": "mini-test",
+      "total_samples": 450,
+      "evaluated_samples": 450,
+      "excluded_samples": 0,
+      "raw_gold_entities": 2086,
+      "gold_entities": 2080,
+      "predicted_entities": 1695,
+      "outputs_without_entities": 22,
+      "outputs_with_format_errors": 0,
+      "outputs_with_alignment_failure": 14,
+      "true_positives": 792,
+      "false_positives": 903,
+      "false_negatives": 1288,
+      "metrics": {
+        "precision": 46.7257,
+        "recall": 38.0769,
+        "micro_f1": 41.9603,
+        "macro_f1": 30.1448
+      },
+      "evaluation_protocol": {
+        "score_scale": "0-100",
+        "reference_spans": "Deduplicate, keep outermost, merge same-label overlaps; exclude sentences with unresolved cross-label overlaps",
+        "prediction_decoding": "Recover complete pairs; keep outermost",
+        "all_samples_included": true,
+        "entity_matching": "Exact original-text start, end and label",
+        "bio_representation": "One position per character; strict IOB2 seqeval",
+        "macro_average": "Unweighted mean over all 21 semantic types",
+        "alignment_failure_policy": "Empty aligned predictions; sentence retained"
+      }
+    },
+    "task2": {
+      "task": "task2",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "split": "mini-test",
+      "total_samples": 450,
+      "evaluated_samples": 450,
+      "excluded_samples": 0,
+      "raw_gold_entities": 2086,
+      "gold_entities": 2080,
+      "predicted_entities": 1844,
+      "outputs_without_entities": 16,
+      "outputs_with_format_errors": 3,
+      "outputs_with_alignment_failure": 0,
+      "true_positives": 448,
+      "false_positives": 1396,
+      "false_negatives": 1632,
+      "metrics": {
+        "bleu": 42.0266,
+        "exact_text_precision": 24.295,
+        "exact_text_recall": 21.5385,
+        "exact_text_micro_f1": 22.8338
+      },
+      "evaluation_protocol": {
+        "score_scale": "0-100",
+        "reference_spans": "Deduplicate, keep outermost, merge same-label overlaps; exclude sentences with unresolved cross-label overlaps",
+        "prediction_decoding": "Recover complete pairs; keep outermost",
+        "all_samples_included": true,
+        "entity_matching": "Exact text and label, per-sentence multiset matching",
+        "text_normalization": "None",
+        "bleu_input": "Decoded text; unresolved malformed fragments retained",
+        "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+        "paper_exact_evaluator_equivalence": "Not verified"
+      }
+    }
+  },
+  "semantic_judge": {
+    "task2": {
+      "task": "task2",
+      "samples": 450,
+      "tp": 659,
+      "fp": 1185,
+      "fn": 1421,
+      "precision": 35.73752711496746,
+      "recall": 31.682692307692307,
+      "judge_micro_f1": 33.5881753312946,
+      "needs_review_samples": 180
+    }
+  },
+  "judge": {
+    "display_name": "GPT 6.1 Sol High",
+    "display_name_source": "User-provided label",
+    "runtime_model_identity_verified": false,
+    "attribution_note": "User-provided display label; exact runtime model identity is not independently verified.",
+    "mode": "Chat assistant semantic review with parallel assistants and central validation",
+    "human_expert_review": false,
+    "equivalence_to_paper_judge": "Not established"
+  },
+  "paper_results": {
+    "task1": {
+      "0-shot": {
+        "Precision": 4.03,
+        "Recall": 0.83,
+        "Micro-F1": 1.37
+      },
+      "1-shot": {
+        "Precision": 8.08,
+        "Recall": 2.09,
+        "Micro-F1": 3.32
+      },
+      "3-shot": {
+        "Precision": 9.76,
+        "Recall": 2.14,
+        "Micro-F1": 3.5
+      }
+    },
+    "task2": {
+      "0-shot": {
+        "BLEU": 35.81,
+        "Judge Precision": 8.73,
+        "Judge Recall": 2.14,
+        "Judge-F1": 3.43,
+        "Exact F1": 0.91
+      },
+      "1-shot": {
+        "BLEU": 36.39,
+        "Judge Precision": 8.98,
+        "Judge Recall": 2.77,
+        "Judge-F1": 4.23,
+        "Exact F1": 1.8
+      },
+      "3-shot": {
+        "BLEU": 38.73,
+        "Judge Precision": 11.86,
+        "Judge Recall": 4.17,
+        "Judge-F1": 6.18,
+        "Exact F1": 3.33
+      }
+    }
+  },
+  "comparison_notes": [
+    "All comparisons use the 450-sentence mini-test set; differences are score points.",
+    "Paper: prompting without domain fine-tuning. Ours: task-specific QLoRA, no inference examples.",
+    "Paper uses JSON BIO output; ours uses inline tags. Decoding and generation settings differ.",
+    "Task-1 entity F1 and Task-2 BLEU use the same metric families as the paper.",
+    "Paper Exact-F1 and our Exact-text F1 use different matching implementations.",
+    "Judge scores are descriptive: judges and review/parsing policies differ; no expert agreement study was run here.",
+    "Local Judge-F1 from notebooks 03 and 04 was judged in separate sessions; treat cross-notebook gaps as descriptive.",
+    "These are observed comparisons, not a controlled estimate of the effect of QLoRA alone."
+  ],
+  "timing_notes": [
+    "Task 1 continued from step 50; its budget-run time excludes the initial 50-step segment.",
+    "Sample presentations are approximate processing counts, not guaranteed unique sentences.",
+    "250 updates are about 0.15 epoch, not three completed epochs. No dev model selection was performed.",
+    "Generation totals include successful batched generation calls; exclude model loading, entity decoding and cache I/O.",
+    "Both tasks ran concurrently on separate T4 GPUs; do not sum their durations as elapsed wall time.",
+    "Recorded rates describe this parallel run, not an isolated hardware benchmark."
+  ],
+  "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "figures": [
+    "task1_paper_comparison",
+    "task2_paper_comparison",
+    "group_model_comparison"
+  ]
+}

@@ -1,0 +1,25 @@
+﻿Task,Paper setting,Metric,Paper,Ours,Difference,Comparison
+task1,0-shot,Precision,4.0300,46.7257,42.6957,Same metric; different experiment setups
+task1,0-shot,Recall,0.8300,38.0769,37.2469,Same metric; different experiment setups
+task1,0-shot,Micro-F1,1.3700,41.9603,40.5903,Same metric; different experiment setups
+task1,1-shot,Precision,8.0800,46.7257,38.6457,Same metric; different experiment setups
+task1,1-shot,Recall,2.0900,38.0769,35.9869,Same metric; different experiment setups
+task1,1-shot,Micro-F1,3.3200,41.9603,38.6403,Same metric; different experiment setups
+task1,3-shot,Precision,9.7600,46.7257,36.9657,Same metric; different experiment setups
+task1,3-shot,Recall,2.1400,38.0769,35.9369,Same metric; different experiment setups
+task1,3-shot,Micro-F1,3.5000,41.9603,38.4603,Same metric; different experiment setups
+task2,0-shot,BLEU,35.8100,42.0266,6.2166,Same metric; different experiment setups
+task2,0-shot,Judge Precision,8.7300,35.7375,27.0075,Different judges/policies
+task2,0-shot,Judge Recall,2.1400,31.6827,29.5427,Different judges/policies
+task2,0-shot,Judge-F1,3.4300,33.5882,30.1582,Different judges/policies
+task2,0-shot,Exact F1,0.9100,22.8338,21.9238,Different exact matching
+task2,1-shot,BLEU,36.3900,42.0266,5.6366,Same metric; different experiment setups
+task2,1-shot,Judge Precision,8.9800,35.7375,26.7575,Different judges/policies
+task2,1-shot,Judge Recall,2.7700,31.6827,28.9127,Different judges/policies
+task2,1-shot,Judge-F1,4.2300,33.5882,29.3582,Different judges/policies
+task2,1-shot,Exact F1,1.8000,22.8338,21.0338,Different exact matching
+task2,3-shot,BLEU,38.7300,42.0266,3.2966,Same metric; different experiment setups
+task2,3-shot,Judge Precision,11.8600,35.7375,23.8775,Different judges/policies
+task2,3-shot,Judge Recall,4.1700,31.6827,27.5127,Different judges/policies
+task2,3-shot,Judge-F1,6.1800,33.5882,27.4082,Different judges/policies
+task2,3-shot,Exact F1,3.3300,22.8338,19.5038,Different exact matching
