@@ -1,4 +1,19 @@
+<p align="center">
+  <a href="https://www.uit.edu.vn/" title="Trường Đại học Công nghệ Thông tin" style="border: none;">
+    <img src="https://i.imgur.com/WmMnSRt.png" alt="Trường Đại học Công nghệ Thông tin | University of Information Technology">
+  </a>
+</p>
+
+<h1 align="center">CS221 - XỬ LÝ NGÔN NGỮ TỰ NHIÊN</h1>
+
 # En-ViMedNER | Nhận diện thực thể y sinh tiếng Việt và Anh → Việt
+
+![Python](https://img.shields.io/badge/Language-Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Library-Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=white)
+![Kaggle](https://img.shields.io/badge/Platform-Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)
+![Gradio](https://img.shields.io/badge/Demo-Gradio-F97316?style=flat-square&logo=gradio&logoColor=white)
+![QLoRA](https://img.shields.io/badge/Fine--Tuning-QLoRA-8E75FF?style=flat-square)
 
 Đồ án **CS221 - Xử lý ngôn ngữ tự nhiên** tái hiện một phần thực nghiệm của [Vo và cộng sự, En-ViMedNER](https://arxiv.org/abs/2608.29890) và mở rộng bằng cách tinh chỉnh **Qwen2.5-3B-Instruct** với QLoRA. Toàn bộ thực nghiệm nằm trong bốn sổ tay Kaggle. Ứng dụng **EnViMedNER Explorer** dùng để xem ví dụ và thử mô hình trên máy cá nhân.
 
