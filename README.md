@@ -8,7 +8,7 @@
 | Chọn thư viện cần cài | [Cài đặt theo từng sổ tay](#moi-truong) · [Cây thư mục](#cau-truc) |
 | Chạy lại từ dữ liệu gốc | [Chuẩn bị Kaggle](#moi-truong) → [01](#nb01) → [02](#nb02) → [03](#nb03) → [04](#nb04) |
 | Chỉ tinh chỉnh Qwen | Chuẩn bị dữ liệu theo [01](#nb01), sau đó chạy thẳng [04](#nb04) |
-| Nạp điểm ngữ nghĩa hoặc chấm dự đoán mới | [Hướng dẫn chấm](#cham) |
+| Nạp kết quả Judge-F1 Score hoặc chấm dự đoán mới | [Hướng dẫn chấm](#cham) |
 | Chạy ứng dụng trên Windows | [EnViMedNER Explorer](#demo) |
 
 ## 1. Bài toán và phạm vi
@@ -34,7 +34,7 @@ Nhóm sử dụng bộ dữ liệu song ngữ, 21 loại ngữ nghĩa UMLS và c
 | [notebooks/](notebooks/) | Bốn sổ tay có mã nguồn và đầu ra của lần chạy báo cáo |
 | [results/data_preparation/](results/data_preparation/) | Số lượng, phân bố nhãn và danh sách bất thường |
 | [results/vietnamese_ner/](results/vietnamese_ner/) | Kết quả ViPubMedDeBERTa trên hai tập kiểm thử |
-| [results/cross_lingual_ner/](results/cross_lingual_ner/) | Bốn cấu hình sinh, bản dịch, thực thể và chấm ngữ nghĩa |
+| [results/cross_lingual_ner/](results/cross_lingual_ner/) | Bốn cấu hình sinh, bản dịch, thực thể và Judge-F1 Score |
 | [results/qwen_lora/](results/qwen_lora/) | Thông tin huấn luyện, dự đoán, điểm hai tác vụ và biểu đồ Qwen |
 | [docs/experiments.md](docs/experiments.md) | Phân tích chi tiết sổ tay 01–03 và khác biệt với bài báo |
 | [app/src/envimedner/](app/src/envimedner/) và [tests/](tests/) | Mã ứng dụng và kiểm thử |
@@ -155,7 +155,7 @@ Các điểm dùng thang 0–100, làm tròn đến hai chữ số. Cột “Bà
 
 ### Tác vụ 1 - Nhận diện thực thể tiếng Việt
 
-| Mô hình | Tập | Câu được chấm | Độ chính xác | Độ bao phủ | F1 gộp | F1 trung bình theo loại | F1 gộp bài báo |
+| Mô hình | Tập | Câu được chấm | Precision | Recall | Micro-F1 Score | Macro-F1 Score | Micro-F1 Score (bài báo) |
 |---|---|---:|---:|---:|---:|---:|---:|
 | ViPubMedDeBERTa-xsmall | mini-test | 450 | 53,58 | 52,93 | **53,25** | 47,78 | 53,78 |
 | ViPubMedDeBERTa-base | mini-test | 450 | 53,22 | 52,40 | 52,81 | 47,67 | 53,62 |
@@ -163,9 +163,16 @@ Các điểm dùng thang 0–100, làm tròn đến hai chữ số. Cột “Bà
 | ViPubMedDeBERTa-xsmall | test | 8.887 | 51,56 | 51,90 | 51,73 | 48,23 | 52,54 |
 | ViPubMedDeBERTa-base | test | 8.887 | 52,02 | 51,69 | **51,85** | 48,52 | 52,70 |
 
-Một thực thể chỉ đúng khi khớp cả vị trí bắt đầu, kết thúc và mã loại. F1 gộp cộng số đúng, thừa và thiếu trên toàn tập trước khi tính. F1 trung bình theo loại cho mỗi loại trọng số bằng nhau.
+Một thực thể chỉ đúng khi khớp cả vị trí bắt đầu, kết thúc và mã loại. Nhóm sử dụng bốn chỉ số sau.
 
-Hai bản ViPubMedDeBERTa lệch dưới một điểm F1 gộp so với bài báo. Trên `test`, nhóm đã suy luận đủ 8.947 câu nhưng loại 60 câu khỏi phép chấm do xung đột chú giải. Cần đọc chênh lệch cùng quy tắc này.
+- **Precision** là tỷ lệ thực thể đúng trong số các thực thể mô hình dự đoán.
+- **Recall** là tỷ lệ thực thể được nhận diện đúng trong số các thực thể tham chiếu.
+- **Micro-F1 Score** được tính sau khi cộng TP, FP và FN trên toàn tập, theo công thức `2 × TP / (2 × TP + FP + FN)`.
+- **Macro-F1 Score** là trung bình cộng F1 Score của 21 loại thực thể. Mỗi loại có trọng số như nhau.
+
+Trong công thức trên, TP là số thực thể nhận diện đúng, FP là số dự đoán sai hoặc thừa và FN là số thực thể tham chiếu bị bỏ sót.
+
+Hai bản ViPubMedDeBERTa lệch dưới một điểm Micro-F1 Score so với bài báo. Trên `test`, nhóm đã suy luận đủ 8.947 câu nhưng loại 60 câu khỏi phép chấm do xung đột chú giải. Cần đọc chênh lệch cùng quy tắc này.
 
 Nguồn số liệu: [ViPubMedDeBERTa](results/vietnamese_ner/evaluation_summary.csv) · [Qwen](results/qwen_lora/task1_results.csv).
 
@@ -173,7 +180,7 @@ Nguồn số liệu: [ViPubMedDeBERTa](results/vietnamese_ner/evaluation_summary
 
 Mỗi dòng sử dụng cùng 450 câu của `mini-test`. Không loại câu sinh sai cấu trúc.
 
-| Cấu hình | BLEU nhóm | BLEU bài báo | F1 khớp văn bản | F1 ngữ nghĩa nhóm | F1 ngữ nghĩa bài báo | Câu cần rà soát |
+| Cấu hình | BLEU Score (nhóm) | BLEU Score (bài báo) | Exact-text F1 Score | Judge-F1 Score (nhóm) | Judge-F1 Score (bài báo) | Needs Review |
 |---|---:|---:|---:|---:|---:|---:|
 | NLLB-600M M1 | 49,49 | 48,63 | **33,53** | **49,27** | 45,44 | 55 |
 | NLLB-600M M2 | **52,12** | 51,83 | 33,40 | 46,00 | 40,87 | 103 |
@@ -181,11 +188,12 @@ Mỗi dòng sử dụng cùng 450 câu của `mini-test`. Không loại câu sin
 | umT5-base M2 | 33,05 | 35,98 | 16,04 | 28,62 | 24,62 | 99 |
 | Qwen2.5-3B + QLoRA | 42,03 | 38,73 | 22,83 | 33,59 | 6,18 | 180 |
 
-- **BLEU** đo độ trùng khớp các cụm từ của bản dịch sau khi bỏ thẻ với bản tham chiếu trên toàn tập. NLLB-M2 đạt điểm dịch cao nhất.
-- **F1 khớp văn bản** ghép đúng chuỗi và mã loại trong từng câu, có tính số lần lặp. Nhóm không yêu cầu cùng vị trí giữa hai bản dịch. Phép ghép này khác cách bài báo chuyển về chuỗi nhãn BIO.
-- **F1 ngữ nghĩa** cho phép cách diễn đạt tương đương nếu đúng loại. Ví dụ “tăng huyết áp” và “cao huyết áp” có thể được ghép theo nghĩa nhưng không khớp nguyên văn. NLLB-M1 dẫn đầu theo cách chấm của nhóm.
+- **BLEU Score** đo độ trùng khớp các cụm từ của bản dịch sau khi bỏ thẻ với bản tham chiếu trên toàn tập. NLLB-M2 đạt BLEU Score cao nhất.
+- **Exact-text F1 Score** yêu cầu khớp cả chuỗi văn bản và mã loại trong từng câu, có tính số lần lặp. Nhóm không yêu cầu cùng vị trí giữa hai bản dịch. Để tính **Exact-F1** trong bài báo, tác giả chuyển kết quả về chuỗi nhãn BIO. Hai cách chấm có thể cho kết quả khác nhau.
+- **Judge-F1 Score** cho phép cách diễn đạt tương đương nếu đúng loại. Ví dụ “tăng huyết áp” và “cao huyết áp” có thể được ghép theo nghĩa nhưng không khớp nguyên văn. NLLB-M1 đạt Judge-F1 Score cao nhất trong thực nghiệm của nhóm.
+- **Needs Review** là số câu cần rà soát thêm. Các câu này vẫn được tính vào kết quả.
 
-Qwen sau tinh chỉnh cao hơn mốc ba ví dụ **38,46 điểm F1 gộp** ở tác vụ 1 và **3,30 điểm BLEU** ở tác vụ 2. Đây là so sánh giữa hai thiết lập khác nhau về dữ liệu học, lời nhắc và định dạng sinh. Chưa thể quy toàn bộ mức tăng cho QLoRA. Điểm ngữ nghĩa chỉ dùng tham khảo vì giám khảo và cách xử lý thẻ lỗi khác nhau.
+Qwen sau tinh chỉnh cao hơn mốc ba ví dụ **38,46 điểm Micro-F1 Score** ở tác vụ 1 và **3,30 điểm BLEU Score** ở tác vụ 2. Đây là so sánh giữa hai thiết lập khác nhau về dữ liệu học, lời nhắc và định dạng sinh. Chưa thể quy toàn bộ mức tăng cho QLoRA. Chênh lệch Judge-F1 Score chỉ dùng để tham khảo vì giám khảo và cách xử lý thẻ lỗi khác nhau.
 
 Nguồn số liệu: [NLLB và umT5](results/cross_lingual_ner/evaluation_summary.csv) · [Qwen](results/qwen_lora/task2_results.csv) · Đối chiếu bài báo [02](results/vietnamese_ner/paper_comparison.csv), [03](results/cross_lingual_ner/paper_comparison.csv), [04](results/qwen_lora/paper_comparison.csv).
 
@@ -211,7 +219,7 @@ cd CS221-EnViMedNER
 
 Nếu không dùng Git, tải [bản nén của nhánh chính](https://github.com/quocthai912/CS221-EnViMedNER/archive/refs/heads/master.zip), giải nén và mở cửa sổ dòng lệnh ở thư mục chứa `results/`. Nếu đã có mã nguồn, chỉ cần mở đúng thư mục đó. Dữ liệu báo cáo có thể đối chiếu tại [phiên bản đã kiểm tra](https://github.com/quocthai912/CS221-EnViMedNER/tree/814953d75bf04220841b60f83df22c9f4a2b33da). Hãy dùng phiên bản có đủ năm tệp thư viện cho mục 4.
 
-### 3.2. Tính lại F1 ngữ nghĩa
+### 3.2. Tính lại Judge-F1 Score
 
 Tại thư mục gốc, lưu đoạn mã dưới đây vào tệp tạm `verify_scores.py` và chạy `python verify_scores.py`. Đoạn mã cộng số đếm từ các quyết định đã lưu, không gọi dịch vụ chấm hoặc tải mô hình.
 
@@ -243,7 +251,7 @@ Kết quả mong đợi theo cấu hình: NLLB M1 `49.2747`, NLLB M2 `45.9979`, 
 
 ### 4.1. Chọn đúng nhóm thư viện
 
-**Nếu chỉ kiểm chứng điểm ở mục 3, hãy bỏ qua mục này.** Nếu chạy ứng dụng Windows, đi thẳng đến [mục 10](#demo). Để chạy thực nghiệm, ưu tiên Kaggle vì các sổ tay dùng dữ liệu, khóa bí mật và phần cứng của nền tảng này.
+**Nếu chỉ kiểm chứng Judge-F1 Score ở mục 3, hãy bỏ qua mục này.** Nếu chạy ứng dụng Windows, đi thẳng đến [mục 10](#demo). Để chạy thực nghiệm, ưu tiên Kaggle vì các sổ tay dùng dữ liệu, khóa bí mật và phần cứng của nền tảng này.
 
 | Nhu cầu | Tệp cài đặt | Thành phần chính |
 |---|---|---|
@@ -425,7 +433,7 @@ Mở [03-cross-lingual-ner.ipynb](notebooks/03-cross-lingual-ner.ipynb). Chạy 
 | 18 | Xuất `/kaggle/working/results/cross_lingual_ner/judge_inputs.json` gồm 4 × 450 bản ghi. |
 | 19–24 | [Nạp kết quả chấm](#cham), tổng hợp, đối chiếu bài báo, vẽ hình và xuất `/kaggle/working/cross_lingual_ner_results.zip`. |
 
-**Điểm dừng:** nếu chỉ cần BLEU và F1 khớp văn bản, xem kết quả tự động đến hết ô 17. Từ ô 19 cần kết quả chấm ngữ nghĩa. Ô 24 đối chiếu cả chuỗi sinh và thực thể với dữ liệu đã chấm.
+**Điểm dừng:** nếu chỉ cần BLEU Score và Exact-text F1 Score, xem kết quả tự động đến hết ô 17. Từ ô 19 cần kết quả chấm để tính Judge-F1 Score. Ô 24 đối chiếu cả chuỗi sinh và thực thể với dữ liệu đã chấm.
 
 <a id="nb04"></a>
 
@@ -444,8 +452,8 @@ Mở [04-qwen-lora.ipynb](notebooks/04-qwen-lora.ipynb), gắn dữ liệu từ 
 2. **Ô 5–7:** sau chuẩn hóa còn 26.815 câu huấn luyện, 8.864 câu phát triển và đủ 450 câu kiểm thử nhỏ. Hai tác vụ dùng chung đáp án tiếng Việt có thẻ `<Txxx>`. Phần hướng dẫn, câu hỏi và phần đệm nhận nhãn `-100` để chỉ tính lỗi trên đáp án.
 3. **Ô 8–10:** nạp mô hình 4 bit, kiểm tra lan truyền ngược và chạy **50 bước đầu của tác vụ 1**. Giữ nguyên `checkpoint-50` trong phiên. Không cộng thêm 50 bước sau khi đã đạt đích 250.
 4. **Ô 11–12:** kiểm tra dữ liệu xuất theo đúng thứ tự, rồi chạy song song. Tác vụ 1 tiếp tục từ bước 50, tác vụ 2 bắt đầu từ 0. Đợi cả hai báo `Final optimizer step: 250` và `Target reached: True`. Nếu dừng do giới hạn giờ, ghi nhận số bước thực tế.
-5. **Ô 13–17:** nạp hai bộ tham số đã học, thử một câu, giải mã, suy luận đủ 450 câu mỗi tác vụ rồi chấm tự động. Ô 16 tạo `Judge.json` gồm 900 bản ghi. Ô 17 tính F1 trên vị trí gốc cho tác vụ 1, BLEU và F1 khớp văn bản cho tác vụ 2.
-6. **Ô 18–23:** [nạp chấm ngữ nghĩa riêng tác vụ 2](#cham), tổng hợp bảng, vẽ ba hình và xuất kết quả. Tải riêng cả hai tệp `qwen_lora_results.zip` và `qwen_lora_adapters.zip` từ `/kaggle/working/`. Tệp thứ hai chứa tham số đã học, cần lưu riêng nếu muốn dùng lại mô hình.
+5. **Ô 13–17:** nạp hai bộ tham số đã học, thử một câu, giải mã, suy luận đủ 450 câu mỗi tác vụ rồi chấm tự động. Ô 16 tạo `Judge.json` gồm 900 bản ghi. Ô 17 tính Precision, Recall, Micro-F1 Score và Macro-F1 Score dựa trên vị trí và nhãn trong câu gốc cho tác vụ 1, BLEU Score và Exact-text F1 Score cho tác vụ 2.
+6. **Ô 18–23:** [nạp kết quả chấm để tính Judge-F1 Score cho tác vụ 2](#cham), tổng hợp bảng, vẽ ba hình và xuất kết quả. Tải riêng cả hai tệp `qwen_lora_results.zip` và `qwen_lora_adapters.zip` từ `/kaggle/working/`. Tệp thứ hai chứa tham số đã học, cần lưu riêng nếu muốn dùng lại mô hình.
 
 ### Cấu hình thực tế
 
@@ -466,9 +474,9 @@ Mở [04-qwen-lora.ipynb](notebooks/04-qwen-lora.ipynb), gắn dữ liệu từ 
 
 <a id="cham"></a>
 
-## 9. Nạp kết quả chấm ngữ nghĩa
+## 9. Nạp kết quả chấm và tính Judge-F1 Score
 
-Hai sổ tay **không tự gọi giám khảo**. Có thể kiểm chứng điểm cũ bằng mục 3, hoặc tiếp tục phiên Kaggle theo một trong hai trường hợp dưới đây. Nên gắn tệp chấm từ đầu phiên để tránh phải khởi động lại sau khi suy luận.
+Hai sổ tay **không tự gọi giám khảo**. Có thể kiểm chứng Judge-F1 Score đã công bố ở mục 3, hoặc tiếp tục phiên Kaggle theo một trong hai trường hợp dưới đây. Nên gắn tệp chấm từ đầu phiên để tránh phải khởi động lại sau khi suy luận.
 
 ### 9.1. Dự đoán trùng với lần báo cáo
 
@@ -494,17 +502,17 @@ assert task2_index(json.loads(archived)) == task2_index(source_payload)
 
 3. Chạy tiếp phần còn lại của ô 18. Đoạn trên kiểm tra mã băm đúng với tệp 450 bản ghi đã công bố, rồi so từng bản ghi tác vụ 2 với lần chạy hiện tại. Vẫn giữ tệp 900 bản ghi cho ô 23. Nếu có tệp chấm gốc khớp trực tiếp với `Judge.json` 900 bản ghi, dùng nguyên ô 18.
 
-Mốc kiểm tra cho Qwen là **659 đúng, 1.185 thừa, 1.421 thiếu**, tương ứng F1 ngữ nghĩa 33,5882. Cả 180 câu cần rà soát vẫn được tính điểm. Tên giám khảo hiển thị trong sổ tay là nhãn do nhóm cung cấp, chưa xác minh độc lập phiên bản mô hình thực thi.
+Mốc kiểm tra cho Qwen là **TP = 659, FP = 1.185, FN = 1.421**, tương ứng **Judge-F1 Score = 33,5882**. Cả 180 câu cần rà soát vẫn được tính điểm. Tên giám khảo hiển thị trong sổ tay là nhãn do nhóm cung cấp, chưa xác minh độc lập phiên bản mô hình thực thi.
 
 ### 9.2. Dự đoán mới hoặc thay đổi mô hình
 
 Nếu kiểm tra nội dung thất bại, so lại dữ liệu, phiên bản trọng số, tách từ, cấu hình sinh và cách giải mã. Nếu dự đoán đã thay đổi, cần chấm lại các bản ghi bị ảnh hưởng và tính lại bảng tổng hợp. Không sửa mã băm để ép dùng kết quả cũ.
 
 1. Lấy `judge_inputs.json` từ ô 18 của 03, hoặc `Judge.json` từ ô 16 của 04 và chỉ chấm các dòng `task2`. Giữ nguyên mã câu, đáp án, dự đoán và mã thực thể. Tham khảo trường `judging_protocol` trong tệp đầu vào.
-2. Giao cho người chấm hoặc mô hình ngôn ngữ từng cặp đáp án và dự đoán. Mỗi thực thể chỉ ghép một lần. Chỉ tính đúng nếu cùng loại và tương đương đầy đủ về nghĩa. Không bổ sung thực thể ngoài danh sách. Sai loại hoặc sai nghĩa tính một thừa và một thiếu.
-3. Ghi kết quả theo cấu trúc tệp mẫu của đúng sổ tay, gồm `metadata`, `records`, `summary` và các trường giao thức. Mỗi dòng giữ thông tin gốc, các cặp `matches`, mã chưa ghép, số `tp/fp/fn` và cờ `needs_review`. Với 04, ghi thêm `review_complete` sau khi chấm xong. Cộng số đếm theo cấu hình rồi tính điểm, không lấy trung bình F1 từng câu. Lưu các điểm chưa làm tròn trong JSON. Ô 20 của 03 còn kiểm tra hai trường `exact_text_tp` và `exact_text_micro_f1` trong từng dòng tổng hợp. Ô 18 của 04 yêu cầu `metadata.judging_status` là `Completed`.
+2. Giao cho người chấm hoặc mô hình ngôn ngữ từng cặp đáp án và dự đoán. Mỗi thực thể chỉ ghép một lần. Chỉ tính đúng nếu cùng loại và tương đương đầy đủ về nghĩa. Không bổ sung thực thể ngoài danh sách. Mỗi cặp sai loại hoặc sai nghĩa được tính là 1 FP và 1 FN.
+3. Ghi kết quả theo cấu trúc tệp mẫu của đúng sổ tay, gồm `metadata`, `records`, `summary` và các trường giao thức. Mỗi dòng giữ thông tin gốc, các cặp `matches`, mã chưa ghép, số `tp/fp/fn` và cờ `needs_review`. Với 04, ghi thêm `review_complete` sau khi chấm xong. Cộng TP, FP và FN theo từng cấu hình rồi tính Judge-F1 Score theo công thức Micro-F1 Score. Không lấy trung bình F1 Score của từng câu. Lưu các điểm chưa làm tròn trong JSON. Ô 20 của 03 còn kiểm tra hai trường `exact_text_tp` và `exact_text_micro_f1` trong từng dòng tổng hợp. Ô 18 của 04 yêu cầu `metadata.judging_status` là `Completed`.
 4. Ghi mã SHA-256 của tệp đầu vào thực tế vào `metadata.source_file.sha256` cho 03 hoặc `metadata.input_sha256` cho 04. Nếu chấm trực tiếp từ `Judge.json` mới, dùng ô 18 gốc của 04. Ghi đúng giám khảo đã dùng, cập nhật điều kiện kiểm tra tên ở ô 18 của 04 và dòng hiển thị cố định ở ô 20 của 03 nếu thay giám khảo.
-5. Nạp lại theo đúng tên tệp và chạy các ô tổng hợp, xuất kết quả. Nếu chưa chấm mới, báo cáo riêng các chỉ số tự động và ghi rõ chưa có F1 ngữ nghĩa cho lần chạy đó.
+5. Nạp lại theo đúng tên tệp và chạy các ô tổng hợp, xuất kết quả. Nếu chưa chấm mới, báo cáo riêng các chỉ số tự động và ghi rõ chưa có Judge-F1 Score cho lần chạy đó.
 
 <a id="demo"></a>
 
@@ -525,7 +533,7 @@ uv python install 3.12
 .\run.bat
 ```
 
-Giữ cửa sổ dòng lệnh mở. Nếu trình duyệt chưa tự mở, dùng địa chỉ cục bộ hiện trong cửa sổ đó. Thử một câu mẫu có đáp án trước, sau đó nhập câu riêng. Dùng câu mẫu khi muốn đối chiếu dự đoán với chú giải. Câu tự nhập không có đáp án chuẩn để tính F1.
+Giữ cửa sổ dòng lệnh mở. Nếu trình duyệt chưa tự mở, dùng địa chỉ cục bộ hiện trong cửa sổ đó. Thử một câu mẫu có đáp án trước, sau đó nhập câu riêng. Dùng câu mẫu khi muốn đối chiếu dự đoán với chú giải. Câu tự nhập không có đáp án chuẩn để tính F1 Score.
 
 Lần sau có thể chạy trực tiếp `run.bat` nếu tài nguyên còn đủ. Nếu thiếu trọng số, kết nối mạng và chạy lại `setup.bat` vì ứng dụng nạp tài nguyên cục bộ. Kết quả Qwen được kiểm tra trong sổ tay 04 và thư mục kết quả tương ứng.
 
