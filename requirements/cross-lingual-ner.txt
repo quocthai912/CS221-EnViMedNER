@@ -1,0 +1,10 @@
+# Notebook 03. Kaggle provides kaggle_secrets.
+-r common.txt
+# The recorded torch build was 2.11.0+cu130.
+torch==2.11.0
+transformers==5.20.2
+sacrebleu==2.6.0
+# Tokenizer support and pandas Styler. Exact versions were not recorded.
+sentencepiece
+protobuf
+Jinja2

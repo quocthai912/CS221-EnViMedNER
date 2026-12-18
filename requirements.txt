@@ -1,0 +1,5 @@
+# All four Kaggle experiments. For a single notebook, see README section 4.
+# The Windows application uses pyproject.toml and uv.lock separately.
+-r requirements/vietnamese-ner.txt
+-r requirements/cross-lingual-ner.txt
+-r requirements/qwen-lora.txt

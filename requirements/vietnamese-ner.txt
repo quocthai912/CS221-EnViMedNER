@@ -1,0 +1,11 @@
+# Notebook 02. Requires Java, the VnCoreNLP resources and Kaggle Secrets.
+-r common.txt
+# Match the shared stack. Keep the CUDA build provided by Kaggle.
+torch==2.11.0
+transformers==5.20.2
+seqeval==1.2.2
+# Versions below were not recorded for this notebook.
+py-vncorenlp
+pyjnius
+sentencepiece
+protobuf

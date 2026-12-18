@@ -1,0 +1,14 @@
+# Notebook 04. The parallel run requires two CUDA GPUs.
+-r common.txt
+# The recorded torch build was 2.11.0+cu130.
+torch==2.11.0
+transformers==5.20.2
+tokenizers==0.23.3
+safetensors==0.8.0
+peft==0.21.2
+accelerate==1.15.0
+datasets==4.8.5
+bitsandbytes==0.51.0
+trl==1.20.0
+seqeval==1.2.2
+sacrebleu==2.6.0

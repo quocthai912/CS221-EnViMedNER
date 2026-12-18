@@ -5,6 +5,7 @@
 | Bạn muốn làm gì? | Bắt đầu ở đâu? |
 |---|---|
 | Kiểm tra số liệu mà không cần máy có GPU | [Kết quả](#ket-qua) và [kiểm chứng nhanh](#kiem-chung) |
+| Chọn thư viện cần cài | [Cài đặt theo từng sổ tay](#moi-truong) · [Cây thư mục](#cau-truc) |
 | Chạy lại từ dữ liệu gốc | [Chuẩn bị Kaggle](#moi-truong) → [01](#nb01) → [02](#nb02) → [03](#nb03) → [04](#nb04) |
 | Chỉ tinh chỉnh Qwen | Chuẩn bị dữ liệu theo [01](#nb01), sau đó chạy thẳng [04](#nb04) |
 | Nạp điểm ngữ nghĩa hoặc chấm dự đoán mới | [Hướng dẫn chấm](#cham) |
@@ -23,10 +24,13 @@ Nhóm sử dụng bộ dữ liệu song ngữ, 21 loại ngữ nghĩa UMLS và c
 
 Ở tác vụ 2, **M1** sinh thẳng bản dịch có nhãn. **M2** dịch trước rồi đưa bản dịch qua mô hình nhận diện tiếng Việt cùng họ, với bộ trọng số riêng. Nhóm chưa xác định được trọng số dịch giữ nhãn cho M3 nên chỉ báo cáo M1 và M2 theo chiều Anh → Việt.
 
+<a id="cau-truc"></a>
+
 ### Cấu trúc kho mã
 
 | Thành phần | Nội dung |
 |---|---|
+| [requirements.txt](requirements.txt) và [requirements/](requirements/) | Cài thư viện cho từng sổ tay hoặc toàn bộ thực nghiệm |
 | [notebooks/](notebooks/) | Bốn sổ tay có mã nguồn và đầu ra của lần chạy báo cáo |
 | [results/data_preparation/](results/data_preparation/) | Số lượng, phân bố nhãn và danh sách bất thường |
 | [results/vietnamese_ner/](results/vietnamese_ner/) | Kết quả ViPubMedDeBERTa trên hai tập kiểm thử |
@@ -34,6 +38,114 @@ Nhóm sử dụng bộ dữ liệu song ngữ, 21 loại ngữ nghĩa UMLS và c
 | [results/qwen_lora/](results/qwen_lora/) | Thông tin huấn luyện, dự đoán, điểm hai tác vụ và biểu đồ Qwen |
 | [docs/experiments.md](docs/experiments.md) | Phân tích chi tiết sổ tay 01–03 và khác biệt với bài báo |
 | [app/src/envimedner/](app/src/envimedner/) và [tests/](tests/) | Mã ứng dụng và kiểm thử |
+
+<details>
+<summary>Xem toàn bộ cây thư mục và tên tệp của dự án</summary>
+
+```text
+CS221-EnViMedNER/
+├── app/
+│   └── src/
+│       └── envimedner/
+│           ├── __init__.py
+│           ├── app.py
+│           ├── decoding.py
+│           ├── experiments.py
+│           ├── inference.py
+│           ├── output.py
+│           ├── resources.py
+│           └── style.css
+├── docs/
+│   └── experiments.md
+├── notebooks/
+│   ├── 01-data-preparation.ipynb
+│   ├── 02-vietnamese-ner.ipynb
+│   ├── 03-cross-lingual-ner.ipynb
+│   └── 04-qwen-lora.ipynb
+├── requirements/
+│   ├── common.txt
+│   ├── cross-lingual-ner.txt
+│   ├── qwen-lora.txt
+│   └── vietnamese-ner.txt
+├── results/
+│   ├── cross_lingual_ner/
+│   │   ├── figures/
+│   │   │   ├── experimental_results.png
+│   │   │   ├── inference_throughput.png
+│   │   │   └── paper_comparison.png
+│   │   ├── predictions/
+│   │   │   ├── nllb_m1_mini-test.jsonl
+│   │   │   ├── nllb_m2_mini-test.jsonl
+│   │   │   ├── umt5_m1_mini-test.jsonl
+│   │   │   └── umt5_m2_mini-test.jsonl
+│   │   ├── evaluation_results.json
+│   │   ├── evaluation_summary.csv
+│   │   ├── experiment_metadata.json
+│   │   ├── inference_performance.csv
+│   │   ├── inference_stats.json
+│   │   ├── judge_inputs.json
+│   │   ├── judge_results.json
+│   │   ├── judge_summary.csv
+│   │   ├── paper_comparison.csv
+│   │   └── paper_results.json
+│   ├── data_preparation/
+│   │   ├── audit_errors.json
+│   │   ├── audit_summary.csv
+│   │   ├── dataset_summary.json
+│   │   ├── label_distribution.csv
+│   │   └── label_distribution.png
+│   ├── qwen_lora/
+│   │   ├── figures/
+│   │   │   ├── group_model_comparison.png
+│   │   │   ├── task1_paper_comparison.png
+│   │   │   └── task2_paper_comparison.png
+│   │   ├── predictions/
+│   │   │   ├── task1_mini-test.jsonl
+│   │   │   └── task2_mini-test.jsonl
+│   │   ├── experiment_summary.json
+│   │   ├── inference_performance.csv
+│   │   ├── judge_inputs.json
+│   │   ├── judge_results.json
+│   │   ├── output_diagnostics.csv
+│   │   ├── paper_comparison.csv
+│   │   ├── task1_results.csv
+│   │   ├── task2_results.csv
+│   │   └── training_summary.csv
+│   └── vietnamese_ner/
+│       ├── figures/
+│       │   ├── inference_throughput.png
+│       │   ├── paper_comparison_mini-test.png
+│       │   └── paper_comparison_test.png
+│       ├── predictions/
+│       │   ├── vipubmeddeberta-base_mini-test.jsonl
+│       │   ├── vipubmeddeberta-base_test.jsonl
+│       │   ├── vipubmeddeberta-xsmall_mini-test.jsonl
+│       │   └── vipubmeddeberta-xsmall_test.jsonl
+│       ├── evaluation_results.json
+│       ├── evaluation_summary.csv
+│       ├── experiment_metadata.json
+│       ├── inference_performance.csv
+│       ├── inference_stats.json
+│       ├── paper_comparison.csv
+│       └── paper_results.json
+├── tests/
+│   ├── test_decoding.py
+│   ├── test_examples.py
+│   ├── test_inference.py
+│   └── test_output.py
+├── .gitignore
+├── LICENSE
+├── README.md
+├── pyproject.toml
+├── requirements.txt
+├── run.bat
+├── setup.bat
+└── uv.lock
+```
+
+Cây trên liệt kê các tệp của dự án sau khi bổ sung năm tệp thư viện. Môi trường ảo, bộ nhớ đệm, dữ liệu tải về và trọng số cục bộ không thuộc kho mã.
+
+</details>
 
 <a id="ket-qua"></a>
 
@@ -81,15 +193,27 @@ Nguồn số liệu: [NLLB và umT5](results/cross_lingual_ner/evaluation_summar
 
 ## 3. Tải mã và kiểm chứng nhanh
 
-Chạy tại thư mục muốn lưu dự án. Lệnh thứ ba đưa bản sao mới về đúng phiên bản đã đối chiếu khi viết hướng dẫn. Có thể bỏ qua nếu muốn dùng phiên bản mới nhất.
+### 3.1. Kiểm tra công cụ và tải dự án
+
+Để tính lại điểm từ các tệp có sẵn, chỉ cần Python 3. Ví dụ dưới đây dùng Python 3.12 hoặc 3.13. Các mô-đun `json`, `collections` và `pathlib` đi kèm Python. **Không cần cài thư viện ngoài, Jupyter, Java hay GPU cho bước này.**
+
+```bash
+git --version
+python --version
+```
+
+Nếu thiếu công cụ, cài [Python](https://www.python.org/downloads/) hoặc [Git](https://git-scm.com/downloads) và mở lại cửa sổ dòng lệnh. Trên Windows có thể dùng `py`, trên Linux có thể dùng `python3` thay cho `python`.
 
 ```bash
 git clone https://github.com/quocthai912/CS221-EnViMedNER.git
 cd CS221-EnViMedNER
-git switch --detach 6c1a7c21c88d0c3470d778dadfb56e6ae6b301d1
 ```
 
-Để kiểm tra điểm ngữ nghĩa đã công bố, chạy đoạn Python sau tại thư mục gốc. Chỉ cần thư viện chuẩn. Đoạn mã cộng lại số đếm của từng câu, không gọi dịch vụ chấm hoặc tải mô hình.
+Nếu không dùng Git, tải [bản nén của nhánh chính](https://github.com/quocthai912/CS221-EnViMedNER/archive/refs/heads/master.zip), giải nén và mở cửa sổ dòng lệnh ở thư mục chứa `results/`. Nếu đã có mã nguồn, chỉ cần mở đúng thư mục đó. Dữ liệu báo cáo có thể đối chiếu tại [phiên bản đã kiểm tra](https://github.com/quocthai912/CS221-EnViMedNER/tree/814953d75bf04220841b60f83df22c9f4a2b33da). Hãy dùng phiên bản có đủ năm tệp thư viện cho mục 4.
+
+### 3.2. Tính lại F1 ngữ nghĩa
+
+Tại thư mục gốc, lưu đoạn mã dưới đây vào tệp tạm `verify_scores.py` và chạy `python verify_scores.py`. Đoạn mã cộng số đếm từ các quyết định đã lưu, không gọi dịch vụ chấm hoặc tải mô hình.
 
 ```python
 import json
@@ -115,7 +239,23 @@ Kết quả mong đợi theo cấu hình: NLLB M1 `49.2747`, NLLB M2 `45.9979`, 
 
 <a id="moi-truong"></a>
 
-## 4. Chuẩn bị Kaggle
+## 4. Chuẩn bị môi trường và cài thư viện
+
+### 4.1. Chọn đúng nhóm thư viện
+
+**Nếu chỉ kiểm chứng điểm ở mục 3, hãy bỏ qua mục này.** Nếu chạy ứng dụng Windows, đi thẳng đến [mục 10](#demo). Để chạy thực nghiệm, ưu tiên Kaggle vì các sổ tay dùng dữ liệu, khóa bí mật và phần cứng của nền tảng này.
+
+| Nhu cầu | Tệp cài đặt | Thành phần chính |
+|---|---|---|
+| 01. Chuẩn bị dữ liệu | [common.txt](requirements/common.txt) | Hugging Face Hub, NumPy, pandas, Matplotlib, Requests, IPython |
+| 02. Nhận diện tiếng Việt | [vietnamese-ner.txt](requirements/vietnamese-ner.txt) | Thư viện chung, PyTorch, Transformers, VnCoreNLP, seqeval |
+| 03. Dịch và nhận diện | [cross-lingual-ner.txt](requirements/cross-lingual-ner.txt) | Thư viện chung, PyTorch, Transformers, SacreBLEU, Jinja2 cho bảng kết quả |
+| 04. Tinh chỉnh Qwen | [qwen-lora.txt](requirements/qwen-lora.txt) | Thư viện chung, PyTorch, Transformers, PEFT, Accelerate, bitsandbytes, datasets, TRL và các bộ chấm |
+| Chuẩn bị cả bốn nhóm | [requirements.txt](requirements.txt) | Nạp ba tệp chuyên biệt, mỗi tệp đã bao gồm `common.txt` |
+
+Chỉ cần chọn **một** dòng. Khi tải riêng các tệp, giữ nguyên cấu trúc thư mục vì lệnh `-r` tham chiếu tới tệp khác theo đường dẫn tương đối.
+
+### 4.2. Chạy nguyên bản trên Kaggle
 
 1. Mở [Kaggle Code](https://www.kaggle.com/code), tạo sổ tay riêng cho từng tệp trong `notebooks/`, rồi nhập tệp `.ipynb` tương ứng. Bật kết nối Internet để tải trọn bộ tài nguyên.
 2. Chọn phần cứng theo bảng dưới. Kiểm tra đầu ra ô đầu tiên sau khi mở phiên mới. Cấu hình phần cứng trong tệp tải về có thể khác phiên chạy.
@@ -129,7 +269,64 @@ Kết quả mong đợi theo cấu hình: NLLB M1 `49.2747`, NLLB M2 `45.9979`, 
 | 03 | Một Tesla T4 dùng cho suy luận | Python 3.13.16, PyTorch 2.11.0+cu130, Transformers 5.20.2, SacreBLEU 2.6.0 |
 | 04 | **Hai Tesla T4**, mỗi chiếc có 14,56 GiB bộ nhớ | Như 03, thêm PEFT 0.21.2, Accelerate 1.15.0, bitsandbytes 0.51.0, datasets 4.8.5, TRL 1.20.0, seqeval 1.2.2 |
 
-Các ô cài đặt trong sổ tay bổ sung thư viện còn thiếu. Riêng 04 kiểm tra phép tính NF4 cả chiều xuôi và ngược ở ô 2. Nếu kiểm tra thất bại, xử lý môi trường trước khi huấn luyện. Tệp `uv.lock` ở thư mục gốc dành cho ứng dụng Windows.
+**Trước khi cài thêm**, chạy ô kiểm tra môi trường của sổ tay. Nếu đã đủ thư viện và các bước kiểm tra đều đạt, tiếp tục theo hướng dẫn của từng sổ tay. Sổ tay 02 và 03 tự cài một số gói còn thiếu. Sổ tay 04 kiểm tra các gói nền, bổ sung gói huấn luyện rồi thử phép tính NF4 theo cả hai chiều ở ô 2.
+
+Nếu thiếu thư viện hoặc cần đối chiếu phiên bản, đưa `requirements.txt` và thư mục `requirements/` lên cùng một bộ dữ liệu Kaggle, giữ nguyên cấu trúc, rồi gắn vào sổ tay. Trong một ô tạm trước ô 1, chạy đoạn sau. Đổi `selected` theo dòng tương ứng ở mục 4.1. Ô tạm này không tính vào số thứ tự các ô bên dưới.
+
+```python
+from pathlib import Path
+import subprocess
+import sys
+
+selected = "requirements/vietnamese-ner.txt"
+roots = [
+    p.parent for p in Path("/kaggle/input").rglob("requirements.txt")
+    if (p.parent / "requirements/common.txt").is_file()
+]
+assert len(roots) == 1, roots
+target = roots[0] / selected
+assert target.is_file(), target
+subprocess.run([sys.executable, "-m", "pip", "install", "--dry-run", "-r", str(target)], check=True)
+```
+
+Lệnh trên chỉ xem trước kế hoạch cài đặt. Nếu kế hoạch yêu cầu thay PyTorch hoặc các gói CUDA đang hoạt động, hãy kiểm tra lại phiên bản môi trường trước khi cài. Khi đã xác nhận đúng nhóm gói, bỏ `"--dry-run",` khỏi dòng cuối rồi chạy lại ô tạm. Khởi động lại nhân Python nếu đã thay phiên bản gói đang được nạp, sau đó chạy từ ô 1. Đừng thay môi trường giữa lúc huấn luyện.
+
+### 4.3. Chuẩn bị thư viện trên máy cá nhân
+
+Dùng phần này khi muốn kiểm tra các thư viện hoặc chuyển mã thực nghiệm sang máy riêng. Ví dụ dưới đây dùng Python 3.13 và tạo môi trường `.venv-experiments` riêng để tránh ảnh hưởng đến `.venv` của ứng dụng. Chạy tại thư mục gốc của dự án.
+
+**Windows PowerShell**
+
+```powershell
+py -3.13 -m venv .venv-experiments
+.\.venv-experiments\Scripts\Activate.ps1
+```
+
+Nếu PowerShell chặn kích hoạt, có thể thay `python` trong các lệnh bên dưới bằng `.\.venv-experiments\Scripts\python.exe`.
+
+**Linux**
+
+```bash
+python3.13 -m venv .venv-experiments
+source .venv-experiments/bin/activate
+```
+
+Sau khi kích hoạt, **chọn một lệnh cài đặt** trong bảng, rồi chạy `python -m pip check` để tìm xung đột giữa các gói đã cài.
+
+| Phạm vi | Lệnh |
+|---|---|
+| Chỉ 01 | `python -m pip install -r requirements/common.txt` |
+| 02 | `python -m pip install -r requirements/vietnamese-ner.txt` |
+| 03 | `python -m pip install -r requirements/cross-lingual-ner.txt` |
+| 04 | `python -m pip install -r requirements/qwen-lora.txt` |
+| Toàn bộ thư viện thực nghiệm | `python -m pip install -r requirements.txt` |
+
+### 4.4. Những gì cần chuẩn bị ngoài các tệp cài đặt
+
+- **Phiên bản:** các gói có dấu `==` dùng phiên bản tham chiếu từ [môi trường 03](results/cross_lingual_ner/experiment_metadata.json) và [môi trường 04](results/qwen_lora/experiment_summary.json). Nhóm dùng các phiên bản chung đó làm mốc cho 01–02 khi phù hợp. Các gói chưa ghi nhận phiên bản được để mở. Năm tệp này liệt kê phụ thuộc trực tiếp và một số gói hỗ trợ, không khóa toàn bộ phụ thuộc gián tiếp.
+- **PyTorch và CUDA:** `torch==2.11.0` chấp nhận bản `2.11.0+cu130` đã có trên Kaggle. Trên máy riêng, chọn bản PyTorch tương thích với GPU và trình điều khiển trước khi cài nhóm 02–04. Kiểm tra bằng `python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.device_count())"`. Mã chạy song song ở 04 cần hai GPU CUDA.
+- **Dữ liệu và hệ thống:** 01 dùng Git để tải dữ liệu gốc. 02 cần Java và tài nguyên VnCoreNLP tải ở ô 4. Các tệp thư viện không chứa trọng số mô hình, dữ liệu hoặc kết quả giám khảo.
+- **Chuyển sang máy riêng:** cài thêm `python -m pip install jupyterlab` nếu cần mở sổ tay, rồi chạy `python -m jupyterlab`. Thay các đường dẫn `/kaggle/input` và `/kaggle/working` bằng đường dẫn thực tế, kể cả các đoạn tìm tệp chấm. Ở 02 và 03, bỏ phần nhập `kaggle_secrets` và lời gọi `UserSecretsClient`, đặt biến môi trường `HF_TOKEN` trước khi mở sổ tay. Không ghi khóa vào mã. Chỉ cài các gói Python chưa đủ để chạy nguyên bản ngoài Kaggle.
 
 **Quy ước đánh số** trong hướng dẫn này chỉ đếm ô mã từ trên xuống, bắt đầu từ 1. Bỏ qua ô văn bản và số thứ tự thực thi do Kaggle hiển thị sau khi chạy lại.
 
